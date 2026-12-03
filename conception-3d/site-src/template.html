@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="{{htmllang}}" dir="{{dir}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{c.title}}</title>
+<meta name="description" content="{{c.desc}}">
+<meta property="og:title" content="{{c.title}}">
+<meta property="og:description" content="De la cote à la pièce prête à produire : modélisation 3D, mise en plan, DXF, rendus et calculs.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 52 52&quot; role=&quot;img&quot; aria-label=&quot;REKA3D&quot;%3E  %3Cg class=&quot;r3-icon&quot;%3E    %3Cpath d=&quot;M26 2L46.78 14L26 26L5.22 14Z&quot; fill=&quot;%23ff6b1a&quot;/%3E    %3Cpath d=&quot;M5.22 14L26 26L26 50L5.22 38Z&quot; fill=&quot;%23b8470c&quot;/%3E    %3Cpath d=&quot;M26 26L46.78 14L46.78 38L26 50Z&quot; fill=&quot;%23c4ccd6&quot;/%3E    %3Ccircle cx=&quot;.52&quot; cy=&quot;.5&quot; r=&quot;.24&quot; fill=&quot;%2307090d&quot; transform=&quot;matrix%2820.78 -12 0 24 26 26%29&quot;/%3E    %3Cpath d=&quot;M26 2L46.78 14L46.78 38L26 50L5.22 38L5.22 14Z M26 26L46.78 14 M26 26L5.22 14 M26 26V50&quot; fill=&quot;none&quot; stroke=&quot;%2307090d&quot; stroke-width=&quot;1.6&quot; stroke-linejoin=&quot;round&quot;/%3E  %3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700{{arfont}}&display=swap" rel="stylesheet">
+{{hreflang}}
+<link rel="stylesheet" href="{{base}}styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-currency="{{cur}}" data-rate="1">
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg viewBox="0 0 120 120">
+    <circle class="ring" cx="60" cy="60" r="54"/>
+    <circle class="ring-p" id="loaderRing" cx="60" cy="60" r="54"/>
+    <g class="loader-cube" transform="translate(34 34)"><g class="r3-icon">
+    <path d="M26 2L46.78 14L26 26L5.22 14Z" fill="#ff6b1a"/>
+    <path d="M5.22 14L26 26L26 50L5.22 38Z" fill="#b8470c"/>
+    <path d="M26 26L46.78 14L46.78 38L26 50Z" fill="#c4ccd6"/>
+    <circle cx=".52" cy=".5" r=".24" fill="#07090d" transform="matrix(20.78 -12 0 24 26 26)"/>
+    <path d="M26 2L46.78 14L46.78 38L26 50L5.22 38L5.22 14Z M26 26L46.78 14 M26 26L5.22 14 M26 26V50" fill="none" stroke="#07090d" stroke-width="1.6" stroke-linejoin="round"/>
+  </g></g>
+  </svg>
+  <div class="loader-txt mono">CHARGEMENT DU MODÈLE&nbsp;&nbsp;<b id="loaderPct">0</b>%</div>
+</div>
+
+<!-- ============ CURSOR ============ -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cx-h"></span><span class="cx-v"></span><span class="cx-box"></span>
+  <span class="cx-coord mono" id="cursorCoord">X 0.00 · Y 0.00</span>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Accueil">
+    <svg class="logo-svg" viewBox="0 0 284 54" role="img" aria-label="REKA3D">
+  <g class="r3-icon">
+    <path d="M26 2L46.78 14L26 26L5.22 14Z" fill="#ff6b1a"/>
+    <path d="M5.22 14L26 26L26 50L5.22 38Z" fill="#b8470c"/>
+    <path d="M26 26L46.78 14L46.78 38L26 50Z" fill="#c4ccd6"/>
+    <circle cx=".52" cy=".5" r=".24" fill="#07090d" transform="matrix(20.78 -12 0 24 26 26)"/>
+    <path d="M26 2L46.78 14L46.78 38L26 50L5.22 38L5.22 14Z M26 26L46.78 14 M26 26L5.22 14 M26 26V50" fill="none" stroke="#07090d" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <g fill="none" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt" transform="translate(68 6)">
+    <g stroke="#e9eef5">
+      <path d="M3 40V0H16A10 10 0 0 1 16 20H3M14 20L26 40"/>
+      <path d="M62 0H41V40H62M41 20H57"/>
+      <path d="M74 0V40M96 0L74 24M82 15L97 40"/>
+      <path d="M106 40L116 0H122L132 40M110 27H128"/>
+    </g>
+    <g stroke="#ff6b1a" transform="translate(-2 0)">
+      <path d="M147 0H169L157 17H158A11.5 11.5 0 0 1 158 40H145"/>
+      <path d="M183 0H190A20 20 0 0 1 190 40H183Z"/>
+    </g>
+  </g>
+  
+</svg>
+  </a>
+  <nav class="nav-links" aria-label="Navigation principale">
+    <a href="#services">Services</a>
+    <a href="#pipeline">Méthode 3D</a>
+    <a href="#livrables">Livrables</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    {{langswitch}}
+    <a class="btn btn-primary btn-sm magnetic" href="#contact">Devis gratuit <span class="arrow">→</span></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services <small>01</small></a>
+  <a href="#pipeline">Méthode 3D <small>02</small></a>
+  <a href="#livrables">Livrables <small>03</small></a>
+  <a href="#tarifs">Tarifs <small>05</small></a>
+  <a href="#faq">FAQ <small>06</small></a>
+  <a href="#contact">Contact <small>07</small></a>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <div class="tag mono hero-fade"><span class="dot"></span>{{c.tag}}</div>
+      <h1 class="hero-title">
+        <span class="line"><span>De la cote</span></span>
+        <span class="line"><span class="outline">à la pièce</span></span>
+        <span class="line"><span class="accent">fabricable.</span></span>
+      </h1>
+      <p class="hero-sub hero-fade">Conception 3D sur <b>SolidWorks</b> &amp; <b>Fusion 360</b>, mises en plan cotées, fichiers DXF, programmation FAO, notes de calcul et simulation. {{c.herosub}}</p>
+      <div class="hero-cta hero-fade">
+        <a class="btn btn-primary magnetic" href="#contact">Démarrer un projet <span class="arrow">→</span></a>
+        <a class="btn btn-ghost magnetic" href="#services">Voir les services</a>
+      </div>
+      <div class="hero-stats hero-fade">
+        <div class="stat"><b><span data-count="24">24</span><sup>h</sup></b><small>en général pour recevoir votre devis</small></div>
+        <div class="stat"><b><span data-count="12">12</span><sup>+</sup></b><small>formats d'échange livrés</small></div>
+        <div class="stat"><b><span data-count="100">100</span><sup>%</sup></b><small>des fichiers sources vous appartiennent</small></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <svg class="fallback-gear" viewBox="0 0 200 200" fill="none" stroke="#3ec5ff" stroke-width="1"><circle cx="100" cy="100" r="80" stroke-dasharray="6 6"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="18"/><path d="M100 10v30M100 160v30M10 100h30M160 100h30"/></svg>
+      <canvas id="hero3d" aria-label="Animation 3D d'un engrenage modélisé"></canvas>
+      <div class="viewport-frame"><i></i><i></i><i></i><i></i></div>
+      <div class="hud hud-tl mono">
+        <div>ASSEMBLAGE : <b>REDUCTEUR_A01.SLDASM</b></div>
+        <div>RAPPORT : <b>i = 2,00</b> · MODULE <b>m = 2</b></div>
+        <div>MATIÈRE : <b>42CrMo4 / AW-6082</b></div>
+      </div>
+      <div class="hud hud-br mono">
+        <div>VUE : <b>ISOMÉTRIQUE</b></div>
+        <div>ROT : <b id="hudRot">0.0°</b></div>
+      </div>
+      <div class="hud hud-bl mono"><span></span>APERÇU TEMPS RÉEL</div>
+    </div>
+  </div>
+  <div class="scroll-hint mono">DÉFILER</div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-label="Logiciels et formats">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-group">
+      <span class="marquee-item">SolidWorks</span>
+      <span class="marquee-item fmt">.SLDPRT</span>
+      <span class="marquee-item">Fusion 360</span>
+      <span class="marquee-item fmt">.STEP</span>
+      <span class="marquee-item">SolidWorks Visualize</span>
+      <span class="marquee-item fmt">.DXF</span>
+      <span class="marquee-item">Simulation Fusion 360</span>
+      <span class="marquee-item fmt">.DWG</span>
+      <span class="marquee-item">FAO Fusion 360</span>
+      <span class="marquee-item fmt">.NC · G-code</span>
+      <span class="marquee-item">Mise en plan ISO</span>
+      <span class="marquee-item fmt">.STL · .3MF</span>
+      <span class="marquee-item">Note de calcul</span>
+      <span class="marquee-item fmt">.PDF</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">01 — Services</span>
+        <h2 class="h2" data-split>Tout pour passer de l'idée <em>à l'atelier.</em></h2>
+      </div>
+      <p class="lead reveal">Vous fournissez des cotes, un croquis, une photo ou une pièce existante. Je vous livre des fichiers propres, exploitables directement par votre atelier, votre machine ou votre fournisseur.{{c.servlead}}</p>
+    </div>
+
+    <div class="bento">
+      <article class="card c-model reveal-card">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div>
+          <span class="num">/01</span>
+        </div>
+        <h3>Modélisation 3D</h3>
+        <p>Création de pièces selon vos cotes, croquis à main levée, photos ou pièces existantes. Modèles paramétriques propres, faciles à modifier.</p>
+        <ul><li>Pièces &amp; petits assemblages</li><li>Tôlerie</li><li>SLDPRT · F3D · STEP</li></ul>
+        <div class="card-illus">
+          <svg class="draw" viewBox="0 0 400 120" fill="none" stroke="#3ec5ff" stroke-width="1.2">
+            <path d="M150 30l50-18 50 18-50 18z"/><path d="M150 30v52l50 18V48"/><path d="M250 30v52l-50 18"/>
+            <path d="M175 39v30M225 39v30" stroke-dasharray="3 4" stroke="#5b6677"/>
+            <path d="M120 30v52M115 30h10M115 82h10" stroke="#ff6b1a"/>
+            <path d="M260 92l30-10M265 98l-10-12M287 76l8 12" stroke="#ff6b1a"/>
+            <circle cx="200" cy="30" r="9"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card c-plan reveal-card">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4z"/><path d="M4 16h16M13 16v5M8 7h8M8 11h5"/></svg></div>
+          <span class="num">/02</span>
+        </div>
+        <h3>Mise en plan</h3>
+        <p>Plans de définition cotés selon les normes ISO : vues, coupes, cotation, tolérances, états de surface et cartouche. Prêts à partir à l'atelier.</p>
+        <ul><li>Plans de fabrication</li><li>Plans d'ensemble + nomenclature</li><li>PDF · DWG</li></ul>
+        <div class="card-illus">
+          <svg class="draw" viewBox="0 0 400 120" fill="none" stroke="#3ec5ff" stroke-width="1.2">
+            <rect x="90" y="25" width="120" height="70"/><circle cx="150" cy="60" r="18"/>
+            <path d="M150 15v90M80 60h140" stroke="#5b6677" stroke-dasharray="8 3 2 3"/>
+            <rect x="240" y="25" width="40" height="70"/><path d="M240 42h40M240 78h40" stroke-dasharray="3 3"/>
+            <path d="M90 108h120M90 103v10M210 103v10" stroke="#ff6b1a"/>
+            <path d="M300 25h20M300 95h20M314 25v70" stroke="#ff6b1a"/>
+            <rect x="330" y="80" width="60" height="30" stroke="#5b6677"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card c-dxf reveal-card">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6v5l-3 3-3-3z"/><path d="M12 11v5"/><path d="M3 20h18M6 20l2-4h8l2 4"/></svg></div>
+          <span class="num">/03</span>
+        </div>
+        <h3>Fichiers DXF</h3>
+        <p>Fichiers 2D prêts pour la découpe laser, plasma ou jet d'eau : contours fermés et nettoyés, développés de tôlerie, imbrication sur la tôle.</p>
+        <ul><li>Développés</li><li>Imbrication</li><li>DXF · DWG</li></ul>
+      </article>
+
+      <article class="card c-render reveal-card">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.3 8l5.7 9.9M9.7 8h11.4M7.4 12l5.7-9.9M9.7 16L4 6.1M14.3 16H2.9M16.6 12l-5.7 9.9"/></svg></div>
+          <span class="num">/04</span>
+        </div>
+        <h3>Rendus &amp; visuels</h3>
+        <p>Images réalistes de vos pièces (SolidWorks Visualize, Fusion) pour vos devis, catalogues, présentations clients ou réseaux sociaux.</p>
+        <ul><li>Images HD</li><li>Vues éclatées</li><li>Fond transparent</li></ul>
+      </article>
+
+      <article class="card c-calc reveal-card">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-7"/><circle cx="20" cy="5" r="1"/></svg></div>
+          <span class="num">/05</span>
+        </div>
+        <h3>Calcul &amp; simulation</h3>
+        <p>Notes de calcul RDM sous Excel ou manuscrites, rapport clair, et simulation statique sous Fusion 360 : contraintes, déplacements, coefficient de sécurité.</p>
+        <ul><li>Note de calcul Excel</li><li>Simulation Fusion 360</li><li>Rapport PDF</li></ul>
+        <div class="card-illus">
+          <svg class="draw" viewBox="0 0 400 120" fill="none" stroke-width="1.2">
+            <rect x="70" y="40" width="260" height="12" stroke="#3ec5ff"/>
+            <path d="M70 52l-10 16h20z M330 52l-10 16h20z" stroke="#3ec5ff"/>
+            <path d="M200 8v28M194 28l6 8 6-8" stroke="#ff6b1a"/>
+            <path d="M70 84L200 110L330 84Z" stroke="#ff6b1a" stroke-dasharray="4 3"/>
+            <path d="M70 84H330" stroke="#5b6677"/>
+            <text x="208" y="20" fill="#ff8a4a" stroke="none" font-family="JetBrains Mono, monospace" font-size="10">F</text>
+            <text x="250" y="114" fill="#8a96a8" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">M max</text>
+            <text x="20" y="30" fill="#8a96a8" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">σ = M·v / I</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card c-fao reveal-card">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M10 2h4v4h-4z"/><path d="M10.5 6h3v8l-1.5 2-1.5-2z"/><path d="M9 9l6 2M9 12l6 2"/><path d="M3 21h18M5 21v-3h14v3"/></svg></div>
+          <span class="num">/06</span>
+        </div>
+        <h3>Programmation FAO</h3>
+        <p>Parcours d'outils et programme CN générés sous Fusion 360 pour votre machine, avec l'outillage que vous indiquez. Choix des outils et des conditions de coupe en option.</p>
+        <ul><li>Fusion 360 FAO</li><li>Programme CN</li><li>Fiche outils</li></ul>
+        <div class="card-illus">
+          <svg class="draw" viewBox="0 0 400 120" fill="none" stroke-width="1.2">
+            <rect x="90" y="12" width="220" height="96" stroke="#5b6677"/>
+            <rect x="120" y="30" width="160" height="60" rx="12" stroke="#3ec5ff"/>
+            <rect x="110" y="22" width="180" height="76" rx="18" stroke="#ff6b1a"/>
+            <path d="M140 46H260M140 58H260M140 70H260M260 46V58M140 58V70" stroke="#ff6b1a"/>
+            <circle cx="290" cy="60" r="6" stroke="#e9eef5"/>
+            <text x="318" y="40" fill="#3ec5ff" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">G01</text>
+            <text x="318" y="54" fill="#8a96a8" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">X120.</text>
+            <text x="318" y="68" fill="#8a96a8" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">F800</text>
+          </svg>
+        </div>
+      </article>
+    </div>
+
+    <div class="extras-head">
+      <h3 data-split>Et aussi…</h3>
+      <p class="reveal">Des prestations complémentaires, directement utiles à l'atelier.</p>
+    </div>
+    <div class="extras">
+      <div class="extra reveal-extra"><span class="k">A</span><div><h4>Pièces de rechange</h4><p>Pièce importée trop chère, cassée ou introuvable ? Je la remodélise à partir de l'original pour que vous l'usiniez localement.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">B</span><div><h4>Gammes d'usinage</h4><p>Ordre des phases, mises en position et contrats de phase pour préparer la fabrication.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">C</span><div><h4>Outils &amp; conditions de coupe</h4><p>Choix des outils, vitesses de coupe et avances adaptés à votre matière et à votre machine.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">D</span><div><h4>Plans papier → 3D</h4><p>Reprise de vieux plans, scans ou DWG 2D en modèles 3D et plans propres.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">E</span><div><h4>Modification de plans</h4><p>Mise à jour de cotes, ajout de tolérances, remise au propre d'un plan ou d'un modèle existant.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">F</span><div><h4>Conversion de fichiers</h4><p>STEP, IGES, STL, DXF, DWG, PDF : le bon format pour votre fournisseur ou votre machine.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">G</span><div><h4>Préparation impression 3D</h4><p>Export STL / 3MF et adaptation de la pièce au procédé d'impression.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">H</span><div><h4>Montages &amp; gabarits simples</h4><p>Montages d'usinage, de perçage ou de soudage pour fiabiliser vos séries.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">I</span><div><h4>Vues éclatées &amp; nomenclatures</h4><p>Documents de montage clairs, repérage et liste des pièces.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIPELINE (sticky 3D) ============ -->
+<section class="section" id="pipeline" style="padding-top:40px">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">02 — Méthode 3D</span>
+        <h2 class="h2" data-split>Une pièce, <em>quatre étapes.</em></h2>
+      </div>
+      <p class="lead reveal">Faites défiler : la même équerre passe du croquis coté au modèle paramétrique, puis au rendu photoréaliste et enfin à la simulation par éléments finis.</p>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipe-stage" id="pipeStage">
+        <canvas id="pipe3d" aria-label="Équerre modélisée en 3D, rendu changeant selon l'étape"></canvas>
+        <div class="viewport-frame"><i></i><i></i><i></i><i></i></div>
+        <div class="hud hud-tl mono">
+          <div>ÉTAPE <b id="pipeStepNum">01</b> / 04</div>
+          <div id="pipeStepName">ESQUISSE COTÉE</div>
+        </div>
+        <div class="pipe-steps-ind" id="pipeInd"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="fea-legend mono" id="feaLegend"><div class="bar"></div><div class="vals"><span>142</span><span>114</span><span>85</span><span>57</span><span>28</span><span>0</span></div></div>
+        <div class="fea-result mono" id="feaResult">σ max 142 MPa · FS = 1,9 ✓</div>
+      </div>
+
+      <div class="pipe-steps">
+        <div class="pipe-step" data-step="0">
+          <span class="k">ÉTAPE 01</span>
+          <h3>Esquisse cotée</h3>
+          <p>On part de vos données : cotes relevées, croquis, contraintes d'encombrement, efforts. Chaque intention de conception est traduite en esquisse entièrement contrainte.</p>
+          <div class="chips"><span>Relevé de cotes</span><span>Contraintes</span><span>Cahier des charges</span></div>
+        </div>
+        <div class="pipe-step" data-step="1">
+          <span class="k">ÉTAPE 02</span>
+          <h3>Modèle paramétrique</h3>
+          <p>Le volume est construit fonction par fonction : bossages, enlèvements, congés, répétitions. Une cote change ? Le modèle et les plans suivent automatiquement.</p>
+          <div class="chips"><span>SolidWorks</span><span>Fusion 360</span><span>Configurations</span></div>
+        </div>
+        <div class="pipe-step" data-step="2">
+          <span class="k">ÉTAPE 03</span>
+          <h3>Rendu photoréaliste</h3>
+          <p>Matières, éclairage studio, profondeur de champ : des visuels qui vendent votre produit avant même qu'il soit fabriqué.</p>
+          <div class="chips"><span>Visualize</span><span>Packshot</span><span>Ambiance</span></div>
+        </div>
+        <div class="pipe-step" data-step="3">
+          <span class="k">ÉTAPE 04</span>
+          <h3>Simulation &amp; calcul</h3>
+          <p>Contraintes, déplacements et coefficient de sécurité sous Fusion 360, ou note de calcul RDM sous Excel. On vérifie la pièce avant de lancer la fabrication.</p>
+          <div class="chips"><span>Fusion 360</span><span>Note de calcul</span><span>Coefficient de sécurité</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DELIVERABLES ============ -->
+<section class="section" id="livrables" style="padding-bottom:60px">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">03 — Livrables</span>
+        <h2 class="h2" data-split>Ce que vous <em>recevez.</em></h2>
+      </div>
+      <p class="lead reveal">Des fichiers prêts à l'emploi, dans les formats dont vous avez besoin. Exemples de livrables types.</p>
+    </div>
+  </div>
+
+  <div class="hs-pin" id="hsPin">
+  <div class="hscroll" id="hscroll">
+    <div class="hs-track" id="hsTrack">
+      <!-- Plan -->
+      <article class="dcard">
+        <div class="dcard-media">
+          <svg class="draw tdraw" viewBox="0 0 400 300" fill="none" stroke-width="1">
+            <rect width="400" height="300" fill="#0b1520" stroke="none"/>
+            <rect x="12" y="12" width="376" height="276" stroke="#2a4a66"/>
+            <g stroke="#3ec5ff">
+              <circle cx="130" cy="140" r="72"/><circle cx="130" cy="140" r="22"/>
+              <circle cx="178" cy="140" r="7"/><circle cx="154" cy="181.6" r="7"/><circle cx="106" cy="181.6" r="7"/>
+              <circle cx="82" cy="140" r="7"/><circle cx="106" cy="98.4" r="7"/><circle cx="154" cy="98.4" r="7"/>
+              <rect x="262" y="68" width="22" height="144"/><rect x="284" y="110" width="24" height="60"/>
+              <path d="M262 118h46M262 162h46" stroke-dasharray="4 3"/>
+            </g>
+            <g stroke="#56708a" stroke-dasharray="10 3 2 3">
+              <path d="M130 56v168M46 140h168"/><circle cx="130" cy="140" r="48"/><path d="M252 140h66"/>
+            </g>
+            <g stroke="#ff6b1a">
+              <path d="M58 46h144M58 40v12M202 40v12"/>
+              <path d="M262 236h46M262 230v12M308 230v12"/>
+              <path d="M330 68v144M324 68h12M324 212h12"/>
+            </g>
+            <g fill="#ff8a4a" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">
+              <text x="116" y="38">Ø144</text><text x="272" y="252">46</text><text x="338" y="144">144</text>
+              <text x="166" y="96">6× Ø14</text>
+            </g>
+            <g stroke="#56708a"><rect x="250" y="258" width="130" height="24"/><path d="M300 258v24M250 270h50"/></g>
+            <g fill="#8fb4d4" stroke="none" font-family="JetBrains Mono, monospace" font-size="7">
+              <text x="306" y="268">FLASQUE_A01</text><text x="306" y="278">ÉCH. 1:2 · A4</text><text x="255" y="267">AW-6082</text>
+            </g>
+          </svg>
+          <span class="badge">PLAN · PDF / DWG</span>
+        </div>
+        <div class="dcard-body">
+          <h3>Plan de définition</h3>
+          <p>Vues, coupes, cotation ISO, tolérances et cartouche : le document de référence pour votre usineur.</p>
+          <div class="meta"><span>Normes ISO</span><span>· Tolérances</span><span>· A4 → A0</span></div>
+        </div>
+      </article>
+
+      <!-- DXF -->
+      <article class="dcard">
+        <div class="dcard-media">
+          <svg viewBox="0 0 400 300" fill="none" stroke-width="1.2">
+            <rect width="400" height="300" fill="#0a0f15"/>
+            <rect x="20" y="20" width="360" height="260" stroke="#2a3a4c" stroke-dasharray="4 4"/>
+            <g stroke="#3ec5ff">
+              <path d="M40 40H150V90H90V170H40Z"/><circle cx="62" cy="62" r="6"/><circle cx="62" cy="148" r="6"/><circle cx="128" cy="65" r="6"/>
+              <rect x="100" y="100" width="50" height="65" rx="4"/><circle cx="125" cy="132" r="9"/>
+              <circle cx="220" cy="80" r="42"/><circle cx="220" cy="80" r="13"/><circle cx="220" cy="51" r="5"/><circle cx="249" cy="80" r="5"/><circle cx="220" cy="109" r="5"/><circle cx="191" cy="80" r="5"/>
+              <circle cx="316" cy="80" r="42"/><circle cx="316" cy="80" r="13"/><circle cx="316" cy="51" r="5"/><circle cx="345" cy="80" r="5"/><circle cx="316" cy="109" r="5"/><circle cx="287" cy="80" r="5"/>
+              <rect x="190" y="162" width="50" height="16" rx="8"/><rect x="300" y="162" width="40" height="16" rx="8"/>
+              <rect x="40" y="185" width="110" height="80" rx="6"/><circle cx="95" cy="225" r="20"/>
+              <rect x="170" y="215" width="80" height="50" rx="4"/><circle cx="190" cy="240" r="6"/><circle cx="230" cy="240" r="6"/>
+              <rect x="265" y="215" width="95" height="50" rx="4"/><rect x="285" y="232" width="55" height="16" rx="3"/>
+            </g>
+            <path d="M178 140H352Q360 140 360 148V192Q360 200 352 200H178Q170 200 170 192V148Q170 140 178 140Z" stroke="#2c5674"/>
+            <path d="M178 140H352Q360 140 360 148V192Q360 200 352 200H178Q170 200 170 192V148Q170 140 178 140Z" stroke="#ff6b1a" stroke-width="2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">
+              <animate attributeName="stroke-dashoffset" from="100" to="0" dur="5s" repeatCount="indefinite"/>
+            </path>
+            <g>
+              <circle r="9" fill="#ff6b1a" opacity=".25"/><circle r="3" fill="#fff"/>
+              <animateMotion dur="5s" repeatCount="indefinite" path="M178 140H352Q360 140 360 148V192Q360 200 352 200H178Q170 200 170 192V148Q170 140 178 140Z"/>
+            </g>
+            <text x="26" y="292" fill="#56708a" font-family="JetBrains Mono, monospace" font-size="8" stroke="none">TÔLE 3 mm · S235 · 9 PIÈCES · CHUTE 18 %</text>
+          </svg>
+          <span class="badge">DXF · DÉCOUPE LASER</span>
+        </div>
+        <div class="dcard-body">
+          <h3>Fichiers de découpe</h3>
+          <p>Contours fermés, sans doublons, calques par opération et imbrication optimisée pour limiter la chute.</p>
+          <div class="meta"><span>Laser</span><span>· Plasma</span><span>· Jet d'eau</span></div>
+        </div>
+      </article>
+
+      <!-- FAO -->
+      <article class="dcard">
+        <div class="dcard-media">
+          <svg viewBox="0 0 400 300" fill="none" stroke-width="1.2">
+            <rect width="400" height="300" fill="#0a0f15"/>
+            <rect x="24" y="36" width="210" height="228" stroke="#2a3a4c" stroke-dasharray="4 4"/>
+            <rect x="54" y="72" width="150" height="156" rx="14" stroke="#3ec5ff"/>
+            <circle cx="129" cy="150" r="30" stroke="#3ec5ff"/>
+            <g stroke="#7a3a14"><circle cx="129" cy="150" r="20"/><circle cx="129" cy="150" r="10"/>
+              <path d="M64 64H194Q212 64 212 82V218Q212 236 194 236H64Q46 236 46 218V82Q46 64 64 64Z"/></g>
+            <path id="faoPath" d="M58 52H200Q224 52 224 76V224Q224 248 200 248H58Q34 248 34 224V76Q34 52 58 52Z" stroke="#2c5674"/>
+            <path d="M58 52H200Q224 52 224 76V224Q224 248 200 248H58Q34 248 34 224V76Q34 52 58 52Z" stroke="#ff6b1a" stroke-width="2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">
+              <animate attributeName="stroke-dashoffset" from="100" to="0" dur="6s" repeatCount="indefinite"/>
+            </path>
+            <g><circle r="7" stroke="#e9eef5" fill="#0a0f15"/><circle r="2" fill="#ff6b1a"/>
+              <animateMotion dur="6s" repeatCount="indefinite" path="M58 52H200Q224 52 224 76V224Q224 248 200 248H58Q34 248 34 224V76Q34 52 58 52Z"/></g>
+            <g font-family="JetBrains Mono, monospace" font-size="9" stroke="none">
+              <rect x="252" y="36" width="128" height="228" rx="6" fill="#0d151f" stroke="#1d2a38"/>
+              <text x="262" y="56" fill="#5b6677">%</text>
+              <text x="262" y="72" fill="#5b6677">O1001 (REKA3D)</text>
+              <text x="262" y="88" fill="#3ec5ff">T1 M6 <tspan fill="#5b6677">(FR Ø10)</tspan></text>
+              <text x="262" y="104" fill="#e9eef5">S3200 M3</text>
+              <text x="262" y="120" fill="#3ec5ff">G0 <tspan fill="#e9eef5">X-5. Y-5.</tspan></text>
+              <text x="262" y="136" fill="#3ec5ff">G43 <tspan fill="#e9eef5">Z15. H1</tspan></text>
+              <text x="262" y="152" fill="#3ec5ff">G1 <tspan fill="#e9eef5">Z-2. F300</tspan></text>
+              <text x="262" y="168" fill="#3ec5ff">G1 <tspan fill="#e9eef5">X150. F800</tspan></text>
+              <text x="262" y="184" fill="#3ec5ff">G2 <tspan fill="#e9eef5">X160. Y10. R10.</tspan></text>
+              <text x="262" y="200" fill="#3ec5ff">G1 <tspan fill="#e9eef5">Y196.</tspan></text>
+              <text x="262" y="216" fill="#5b6677">…</text>
+              <text x="262" y="232" fill="#e9eef5">M30</text>
+              <text x="262" y="248" fill="#5b6677">%</text>
+            </g>
+          </svg>
+          <span class="badge">FAO · PROGRAMME CN</span>
+        </div>
+        <div class="dcard-body">
+          <h3>Programme CN</h3>
+          <p>Parcours d'outils générés sous Fusion 360 et post-processés pour votre machine, avec l'outillage que vous indiquez.</p>
+          <div class="meta"><span>Fraisage</span><span>· Fiche outils</span><span>· Post-processeur</span></div>
+        </div>
+      </article>
+
+      <!-- Render -->
+      <article class="dcard">
+        <div class="dcard-media render-bg">
+          <img id="snapRender" alt="Rendu 3D d'un engrenage en acier" hidden>
+          <span class="badge">RENDU · PNG 4K</span>
+        </div>
+        <div class="dcard-body">
+          <h3>Rendus photoréalistes</h3>
+          <p>Packshots sur fond neutre ou mises en situation, pour vos fiches produit, présentations et réseaux.</p>
+          <div class="meta"><span>Visualize</span><span>· 4K</span><span>· Fond transparent</span></div>
+        </div>
+      </article>
+
+      <!-- FEA -->
+      <article class="dcard">
+        <div class="dcard-media" style="background:#0a0e14">
+          <img id="snapFea" alt="Carte de contraintes d'une équerre en simulation éléments finis" hidden>
+          <span class="badge">SIMULATION · VON MISES</span>
+        </div>
+        <div class="dcard-body">
+          <h3>Simulation éléments finis</h3>
+          <p>Contraintes, déplacements et coefficient de sécurité, présentés dans un rapport clair.</p>
+          <div class="meta"><span>Fusion 360</span><span>· Statique</span><span>· Rapport PDF</span></div>
+        </div>
+      </article>
+
+      <!-- Note de calcul -->
+      <article class="dcard">
+        <div class="dcard-media" style="background:#121820">
+          <svg class="draw ndraw" viewBox="0 0 400 300" fill="none">
+            <rect x="70" y="18" width="260" height="300" rx="4" fill="#e9edf2"/>
+            <rect x="70" y="18" width="260" height="34" rx="4" fill="#1b2633"/>
+            <text x="86" y="40" fill="#fff" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600">NOTE DE CALCUL — SUPPORT MOTEUR</text>
+            <g fill="#c3ccd7"><rect x="86" y="64" width="150" height="5" rx="2"/><rect x="86" y="76" width="210" height="5" rx="2"/><rect x="86" y="88" width="180" height="5" rx="2"/></g>
+            <g stroke="#7d8a99" stroke-width="1"><path d="M96 110v80h200"/></g>
+            <path d="M96 190C140 186 170 160 200 140S260 118 290 116" stroke="#ff6b1a" stroke-width="2"/>
+            <path d="M96 150h200" stroke="#2a7de1" stroke-dasharray="4 3" stroke-width="1"/>
+            <text x="250" y="146" fill="#2a7de1" font-family="JetBrains Mono, monospace" font-size="7">σ adm</text>
+            <g fill="#c3ccd7"><rect x="86" y="204" width="200" height="5" rx="2"/><rect x="86" y="216" width="160" height="5" rx="2"/></g>
+            <rect x="86" y="232" width="228" height="38" rx="4" fill="#dff6eb" stroke="#3ddc97"/>
+            <text x="96" y="248" fill="#0f6b44" font-family="JetBrains Mono, monospace" font-size="8.5">σ max = 142 MPa ≤ σ adm = 183 MPa</text>
+            <text x="96" y="262" fill="#0f6b44" font-family="JetBrains Mono, monospace" font-size="8.5">FS = 1,9   ✓ CONFORME</text>
+          </svg>
+          <span class="badge">NOTE · PDF</span>
+        </div>
+        <div class="dcard-body">
+          <h3>Note de calcul</h3>
+          <p>Hypothèses, chargements, méthode et résultats présentés clairement, pour décider en confiance.</p>
+          <div class="meta"><span>RDM</span><span>· Excel</span><span>· Manuscrite ou rapport</span></div>
+        </div>
+      </article>
+
+      <!-- Feature tree -->
+      <article class="dcard">
+        <div class="dcard-media">
+          <div class="tree" id="tree">
+            <div class="sel"><i style="background:#8a96a8"></i>EQUERRE_RENF_A02 (Défaut)</div>
+            <div class="ind t-sk"><i></i>Esquisse1 — profil L</div>
+            <div class="ind t-ft"><i></i>Bossage-Extrusion1 · 8 mm</div>
+            <div class="ind t-ft"><i></i>Nervure1 · 6 mm</div>
+            <div class="ind t-cut"><i></i>Perçage M8 — Taraudé (×4)</div>
+            <div class="ind t-cut"><i></i>Enlèvement-Extrusion1 · Oblong</div>
+            <div class="ind t-fil"><i></i>Congé1 · R4</div>
+            <div class="ind t-pat"><i></i>Répétition linéaire1</div>
+          </div>
+          <span class="badge" style="top:auto;bottom:14px">NATIF · SLDPRT / F3D</span>
+        </div>
+        <div class="dcard-body">
+          <h3>Modèle natif paramétrique</h3>
+          <p>Vous recevez les sources, avec un arbre de construction propre et nommé : modifiable par vous ou votre équipe.</p>
+          <div class="meta"><span>SLDPRT</span><span>· SLDASM</span><span>· F3D</span><span>· STEP</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hs-hint mono"><span>FAITES DÉFILER →</span><div class="hs-bar"><i id="hsBar"></i></div></div>
+  </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section" id="processus">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">04 — Processus</span>
+        <h2 class="h2" data-split>Simple, <em>transparent,</em> rapide.</h2>
+      </div>
+      <p class="lead reveal">Un interlocuteur unique du premier croquis à la livraison. Vous savez à chaque étape où en est votre projet.</p>
+    </div>
+
+    <div class="process" id="process">
+      <div class="process-line"><i id="processLine"></i></div>
+      <div class="pstep"><div class="dot">01</div><div><h3>Vous décrivez votre besoin</h3><p>Cotes, croquis, photos, fichiers existants, contraintes de fabrication, quantité visée : tout ce qui aide à comprendre votre pièce.</p></div><span class="when">BRIEF</span></div>
+      <div class="pstep"><div class="dot">02</div><div><h3>Devis rapide et gratuit</h3><p>Prix ferme et liste précise des livrables, en général sous 24 h. Pas de surprise sur la facture.</p></div><span class="when">DEVIS</span></div>
+      <div class="pstep"><div class="dot">03</div><div><h3>Conception</h3><p>Modélisation, plans, calculs. Je vous partage des captures intermédiaires pour valider la direction.</p></div><span class="when">SUIVI</span></div>
+      <div class="pstep"><div class="dot">04</div><div><h3>Ajustements</h3><p>Deux séries de retouches incluses après la première version, pour que le résultat corresponde exactement à votre besoin.</p></div><span class="when">2 CYCLES INCLUS</span></div>
+      <div class="pstep"><div class="dot">05</div><div><h3>Livraison des fichiers</h3><p>Fichiers natifs + formats neutres, plans PDF, DXF, rendus. Propriété intégrale, sans frais cachés.</p></div><span class="when">FICHIERS ✓</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="tarifs" style="padding-top:40px">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">05 — Tarifs</span>
+        <h2 class="h2" data-split>Petits travaux, <em>prix clairs.</em></h2>
+      </div>
+      <p class="lead reveal">{{c.pricelead}} Le prix final dépend de la complexité et vous est confirmé dans un devis gratuit, avant tout démarrage.</p>
+    </div>
+
+    <div class="pricing">
+      <div class="price reveal-price">
+        <h3>Conception</h3>
+        <p class="desc">Modèles 3D, plans et fichiers de découpe.</p>
+        <ul class="rates">
+          <li><span>Modélisation 3D d'une pièce<small>Natif + STEP</small></span><b><i>{{from}}</i>{{p.model}}</b></li>
+          <li><span>Mise en plan<small>Plan coté PDF / DWG</small></span><b><i>{{from}}</i>{{p.plan}}</b></li>
+          <li><span>Fichier DXF de découpe<small>Laser, plasma, jet d'eau</small></span><b><i>{{from}}</i>{{p.dxf}}</b></li>
+          <li><span>Modification d'un fichier<small>Modèle ou plan existant</small></span><b><i>{{from}}</i>{{p.modif}}</b></li>
+          <li><span>Rendu réaliste<small>1 image HD</small></span><b><i>{{from}}</i>{{p.render}}</b></li>
+        </ul>
+        <a class="btn magnetic" href="#contact" data-offer="Conception">Demander un devis <span class="arrow">→</span></a>
+      </div>
+      <div class="price featured reveal-price">
+        <span class="ribbon">PACK ATELIER</span>
+        <h3>Pièce prête à usiner</h3>
+        <p class="desc">Tout ce qu'il faut à l'atelier pour fabriquer une pièce simple.</p>
+        <div class="amount"><small>{{from}}</small>{{p.pack}}<sub>{{tax}}</sub></div>
+        <p class="save mono">{{packwas}}</p>
+        <ul><li>Modèle 3D natif + STEP</li><li>Plan de définition coté (PDF)</li><li>Programme FAO pour votre machine</li><li>2 cycles de modifications inclus</li></ul>
+        <a class="btn btn-primary magnetic" href="#contact" data-offer="Pack pièce prête à usiner">Choisir ce pack <span class="arrow">→</span></a>
+      </div>
+      <div class="price reveal-price">
+        <h3>Calcul &amp; fabrication</h3>
+        <p class="desc">Vérifier la pièce et préparer l'usinage.</p>
+        <ul class="rates">
+          <li><span>Note de calcul RDM<small>Excel ou manuscrite</small></span><b><i>{{from}}</i>{{p.calc}}</b></li>
+          <li><span>Simulation + rapport<small>Fusion 360, statique</small></span><b><i>{{from}}</i>{{p.sim}}</b></li>
+          <li><span>Programme FAO<small>Avec vos outils</small></span><b><i>{{from}}</i>{{p.fao}}</b></li>
+          <li><span>Choix outils &amp; conditions de coupe<small>En complément de la FAO</small></span><b><i>+</i>{{p.tools}}</b></li>
+          <li><span>Gamme d'usinage<small>Contrats de phase</small></span><b><i>{{from}}</i>{{p.gamme}}</b></li>
+        </ul>
+        <a class="btn magnetic" href="#contact" data-offer="Calcul & fabrication">Demander un devis <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="quote-banner reveal">
+      <div>
+        <span class="eyebrow">Projets plus importants</span>
+        <h3>Assemblages, séries de pièces, projets complets : <span class="accent">sur devis.</span></h3>
+        <p>Tarif dégressif selon le volume, et remise pour les clients réguliers.</p>
+      </div>
+      <a class="btn btn-primary magnetic" href="#contact" data-offer="Projet sur devis">Demander un devis <span class="arrow">→</span></a>
+    </div>
+{{c.pricenote}}
+    <div class="pay reveal">
+      <div class="pay-head">
+        <span class="eyebrow">Paiement sécurisé</span>
+        <h3>Vous payez en confiance.</h3>
+        <p>Devis et facture officiels, et vous validez le travail avant de régler le solde.</p>
+      </div>
+      <div class="pay-grid">
+        <div class="pay-item"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></i><b>Carte bancaire</b><span>Paiement en ligne via PayPal, même sans compte. Vos données bancaires ne me sont jamais transmises.</span></div>
+        <div class="pay-item"><i><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></i><b>Virement bancaire</b><span>Virement international (SWIFT) avec devis et facture pour votre comptabilité.</span></div>
+        <div class="pay-item"><i><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i><b>Aperçu avant le solde</b><span>Captures et plans PDF à valider avant de payer le solde. Les fichiers sources suivent le paiement.</span></div>
+        <div class="pay-item"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><b>Acompte limité</b><span>30 % à la commande pour un nouveau client, le reste seulement après votre validation.</span></div>
+      </div>
+    </div>
+
+    <div class="estimator reveal" id="estimator">
+      <div>
+        <h3>Estimation express</h3>
+        <p>Ajustez les paramètres pour obtenir un ordre de grandeur immédiat.</p>
+        <div class="field">
+          <div class="field-label"><span>Nombre de pièces</span><b id="estPartsVal">1</b></div>
+          <input type="range" id="estParts" min="1" max="20" value="1" aria-label="Nombre de pièces">
+        </div>
+        <div class="field">
+          <div class="field-label"><span>Complexité</span></div>
+          <div class="seg" id="estCx" role="radiogroup" aria-label="Complexité">
+            <span class="pill"></span>
+            <button type="button" class="on" data-v="1" role="radio" aria-checked="true">Simple</button>
+            <button type="button" data-v="1.8" role="radio" aria-checked="false">Moyenne</button>
+            <button type="button" data-v="3" role="radio" aria-checked="false">Complexe</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label"><span>Livrables (le modèle 3D est inclus)</span></div>
+          <div class="checks" id="estOpts">
+            <label class="chip"><input type="checkbox" value="plan" checked><span>Mise en plan</span></label>
+            <label class="chip"><input type="checkbox" value="dxf"><span>DXF</span></label>
+            <label class="chip"><input type="checkbox" value="render"><span>Rendu</span></label>
+            <label class="chip"><input type="checkbox" value="fao"><span>Programme FAO</span></label>
+            <label class="chip"><input type="checkbox" value="tools"><span>Choix outils</span></label>
+            <label class="chip"><input type="checkbox" value="calc"><span>Note de calcul</span></label>
+            <label class="chip"><input type="checkbox" value="sim"><span>Simulation</span></label>
+            <label class="chip"><input type="checkbox" value="prio"><span>Prioritaire</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="est-out">
+        <div>
+          <span class="lbl">Estimation indicative</span>
+          <div class="est-price"><span id="estLow">25</span>–<span id="estHigh">30</span> <span id="estCur">{{cur}}</span> <small>{{tax}}</small></div>
+          <div class="est-days" id="estDays">Délai précisé dans votre devis</div>
+        </div>
+        <div>
+          <p class="est-note">Fourchette non contractuelle, calculée à partir des prix de départ. Le devis final dépend de vos plans et de vos contraintes.</p>
+          <a class="btn btn-primary magnetic" href="#contact" id="estCta" style="width:100%;justify-content:center">Recevoir mon devis précis <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" style="padding-top:40px">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow">06 — FAQ</span>
+      <h2 class="h2" data-split>Questions <em>fréquentes.</em></h2>
+      <p class="lead reveal" style="margin-top:24px">Une autre question ? <a href="#contact" class="accent">Écrivez-moi</a>, je réponds rapidement.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">De quoi avez-vous besoin pour démarrer ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Un croquis coté (même à main levée), des photos avec quelques mesures, un plan existant ou la pièce elle-même. Indiquez aussi la matière et le procédé prévus. Pour la FAO, précisez votre machine, sa commande numérique et vos outils.</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+{{c.faq}}
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">Pouvez-vous programmer ma machine CN ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Je génère sous Fusion 360 les parcours d'outils et le programme CN pour votre machine, avec l'outillage que vous m'indiquez. Je peux aussi choisir les outils et les conditions de coupe, en supplément. Une vérification à vide ou en simulation sur votre machine reste recommandée avant la première pièce.</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">Que veut dire « 2 cycles de modifications » ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Après la première version, vous pouvez demander deux séries de retouches incluses dans le prix (une cote, un détail, un format…). Au-delà, ou si le besoin change, les modifications sont chiffrées à part, toujours avec votre accord.</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">Mes données restent-elles confidentielles ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Oui. Vos fichiers ne sont jamais partagés ni réutilisés. Sur demande, je signe un accord de confidentialité (NDA) : un document qui m'engage par écrit à ne rien divulguer de votre projet.</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">Quels formats de fichiers livrez-vous ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Formats natifs SolidWorks (SLDPRT, SLDASM, SLDDRW) ou Fusion 360 (F3D), formats neutres STEP, IGES, STL, 3MF, DXF / DWG pour la 2D, PDF pour les plans et programmes CN selon le post-processeur de votre machine.</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">Quels sont les délais ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Ils dépendent de la pièce et du planning en cours : le délai est indiqué clairement dans chaque devis, avant que vous ne validiez. Une option prioritaire est possible.</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">Comment se passe le paiement ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Devis gratuit, puis facture officielle. Pour une première commande, un acompte de 30 % est demandé au lancement. Vous recevez ensuite des captures et des plans PDF à valider, et vous réglez le solde avant de recevoir les fichiers sources. Paiement par carte bancaire (via PayPal) ou par virement bancaire international.{{c.payfaq}}</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">À qui appartiennent les fichiers ?<span class="pm"></span></button>
+        <div class="faq-a"><p>À vous, intégralement, dès le règlement. Vous recevez les fichiers sources modifiables, pas seulement des exports.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact" style="padding-top:40px">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow">07 — Contact</span>
+      <h2 class="contact-title" data-split>Un projet ? <span class="accent">Parlons cotes.</span></h2>
+      <div class="contact-info">
+        <div class="ci reveal"><i><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg></i><a href="mailto:contact@votre-domaine.fr" id="contactMail">contact@votre-domaine.fr</a></div>
+        <div class="ci reveal"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Devis rapide, en général sous 24 h</div>
+        <div class="ci reveal"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Devis gratuit · confidentialité (NDA) sur demande</div>
+        <div class="ci reveal"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg></i>{{c.where}}</div>
+      </div>
+    </div>
+
+    <form class="form reveal" id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="inp"><input id="fName" name="nom" placeholder=" " required autocomplete="name"><label for="fName">Nom *</label></div>
+        <div class="inp"><input id="fMail" name="email" type="email" placeholder=" " required autocomplete="email"><label for="fMail">E-mail *</label></div>
+      </div>
+      <div class="inp"><input id="fCompany" name="societe" placeholder=" " autocomplete="organization"><label for="fCompany">Société (facultatif)</label></div>
+      <div class="group-label">PRESTATIONS SOUHAITÉES</div>
+      <div class="checks" id="fServices">
+        <label class="chip"><input type="checkbox" value="Modélisation 3D"><span>Modélisation 3D</span></label>
+        <label class="chip"><input type="checkbox" value="Mise en plan"><span>Mise en plan</span></label>
+        <label class="chip"><input type="checkbox" value="DXF"><span>DXF</span></label>
+        <label class="chip"><input type="checkbox" value="Rendus"><span>Rendus</span></label>
+        <label class="chip"><input type="checkbox" value="Calcul / simulation"><span>Calcul / simulation</span></label>
+        <label class="chip"><input type="checkbox" value="Programmation FAO"><span>FAO</span></label>
+        <label class="chip"><input type="checkbox" value="Autre"><span>Autre</span></label>
+      </div>
+      <div class="inp"><textarea id="fMsg" name="message" placeholder=" " required></textarea><label for="fMsg">Décrivez votre pièce / projet *</label></div>
+      <div class="inp">
+        <select id="fDelay" name="delai">
+          <option>Pas urgent</option><option>Sous 1 semaine</option><option>Sous 48 h</option>
+        </select>
+        <label for="fDelay">Délai souhaité</label>
+      </div>
+      <div class="form-foot">
+        <small>Vos fichiers (plans, photos, STEP…) pourront être joints à l'e-mail de confirmation.</small>
+        <button class="btn btn-primary magnetic" type="submit">Envoyer la demande <span class="arrow">→</span></button>
+      </div>
+      <div class="form-success" id="formSuccess" aria-live="polite">
+        <svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg>
+        <h3>Demande prête !</h3>
+        <p>Votre messagerie s'est ouverte avec votre demande pré-remplie. Ajoutez vos fichiers puis envoyez : réponse sous 24 h.</p>
+        <button type="button" class="btn btn-sm" id="formReset">Nouvelle demande</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="#top" aria-label="REKA3D"><svg class="logo-svg" viewBox="0 0 284 54" role="img" aria-label="REKA3D">
+  <g class="r3-icon">
+    <path d="M26 2L46.78 14L26 26L5.22 14Z" fill="#ff6b1a"/>
+    <path d="M5.22 14L26 26L26 50L5.22 38Z" fill="#b8470c"/>
+    <path d="M26 26L46.78 14L46.78 38L26 50Z" fill="#c4ccd6"/>
+    <circle cx=".52" cy=".5" r=".24" fill="#07090d" transform="matrix(20.78 -12 0 24 26 26)"/>
+    <path d="M26 2L46.78 14L46.78 38L26 50L5.22 38L5.22 14Z M26 26L46.78 14 M26 26L5.22 14 M26 26V50" fill="none" stroke="#07090d" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <g fill="none" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt" transform="translate(68 6)">
+    <g stroke="#e9eef5">
+      <path d="M3 40V0H16A10 10 0 0 1 16 20H3M14 20L26 40"/>
+      <path d="M62 0H41V40H62M41 20H57"/>
+      <path d="M74 0V40M96 0L74 24M82 15L97 40"/>
+      <path d="M106 40L116 0H122L132 40M110 27H128"/>
+    </g>
+    <g stroke="#ff6b1a" transform="translate(-2 0)">
+      <path d="M147 0H169L157 17H158A11.5 11.5 0 0 1 158 40H145"/>
+      <path d="M183 0H190A20 20 0 0 1 190 40H183Z"/>
+    </g>
+  </g>
+  
+</svg></a>
+        <p style="color:var(--muted);font-size:14.5px;margin-top:14px;max-width:320px">{{c.footdesc}}</p>
+      </div>
+      <div class="footer-cols">
+        <div><h4>Services</h4><a href="#services">Modélisation 3D</a><a href="#services">Mise en plan</a><a href="#services">Fichiers DXF</a><a href="#services">Rendus</a><a href="#services">Calcul &amp; simulation</a><a href="#services">Programmation FAO</a></div>
+        <div><h4>Infos</h4><a href="#processus">Processus</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+        <div><h4>Légal</h4><a href="#">Mentions légales</a><a href="#">CGV</a><a href="#">Confidentialité</a></div>
+      </div>
+    </div>
+    <div class="footer-big" id="footerBig">REKA<span>3D</span></div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> REKA3D — Tous droits réservés</span>
+      <span class="mono">SolidWorks et Fusion 360 sont des marques de leurs propriétaires respectifs.</span>
+      {{countryswitch}}
+      <a href="#top" class="to-top mono">HAUT DE PAGE ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>window.SITE = {{sitejson}};</script>
+<script src="{{base}}vendor/three.min.js"></script>
+<script src="{{base}}vendor/gsap.min.js"></script>
+<script src="{{base}}vendor/ScrollTrigger.min.js"></script>
+<script src="{{base}}scene3d.js"></script>
+<script src="{{base}}main.js"></script>
+</body>
+</html>
