@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,8 +13,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fr" href="./">
-<link rel="alternate" hreflang="fr-MA" href="maroc/">
-<link rel="stylesheet" href="styles.css">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="ar" href="ar/">
+<link rel="alternate" hreflang="fr-MA" href="ma/fr/">
+<link rel="alternate" hreflang="en-MA" href="ma/en/">
+<link rel="alternate" hreflang="ar-MA" href="ma/ar/">
+<link rel="alternate" hreflang="fr-DZ" href="dz/fr/">
+<link rel="alternate" hreflang="en-DZ" href="dz/en/">
+<link rel="alternate" hreflang="ar-DZ" href="dz/ar/">
+<link rel="alternate" hreflang="fr-TN" href="tn/fr/">
+<link rel="alternate" hreflang="en-TN" href="tn/en/">
+<link rel="alternate" hreflang="ar-TN" href="tn/ar/">
+<link rel="alternate" hreflang="x-default" href="./">
+<link rel="stylesheet" href="./styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-currency="€" data-rate="1">
@@ -77,6 +88,7 @@
     <a href="#faq">FAQ</a>
   </nav>
   <div class="nav-right">
+    <div class="lang" role="navigation" aria-label="Language"><a href="./" hreflang="fr" lang="fr" class="on" aria-current="page">FR</a><a href="en/" hreflang="en" lang="en">EN</a><a href="ar/" hreflang="ar" lang="ar">عربي</a></div>
     <a class="btn btn-primary btn-sm magnetic" href="#contact">Devis gratuit <span class="arrow">→</span></a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -592,11 +604,11 @@
         <h3>Conception</h3>
         <p class="desc">Modèles 3D, plans et fichiers de découpe.</p>
         <ul class="rates">
-          <li><span>Modélisation 3D d'une pièce<small>Natif + STEP</small></span><b><i>dès</i>15 €</b></li>
-          <li><span>Mise en plan<small>Plan coté PDF / DWG</small></span><b><i>dès</i>10 €</b></li>
-          <li><span>Fichier DXF de découpe<small>Laser, plasma, jet d'eau</small></span><b><i>dès</i>8 €</b></li>
-          <li><span>Modification d'un fichier<small>Modèle ou plan existant</small></span><b><i>dès</i>8 €</b></li>
-          <li><span>Rendu réaliste<small>1 image HD</small></span><b><i>dès</i>15 €</b></li>
+          <li><span>Modélisation 3D d'une pièce<small>Natif + STEP</small></span><b><i>dès</i>15 €</b></li>
+          <li><span>Mise en plan<small>Plan coté PDF / DWG</small></span><b><i>dès</i>10 €</b></li>
+          <li><span>Fichier DXF de découpe<small>Laser, plasma, jet d'eau</small></span><b><i>dès</i>8 €</b></li>
+          <li><span>Modification d'un fichier<small>Modèle ou plan existant</small></span><b><i>dès</i>8 €</b></li>
+          <li><span>Rendu réaliste<small>1 image HD</small></span><b><i>dès</i>15 €</b></li>
         </ul>
         <a class="btn magnetic" href="#contact" data-offer="Conception">Demander un devis <span class="arrow">→</span></a>
       </div>
@@ -604,8 +616,8 @@
         <span class="ribbon">PACK ATELIER</span>
         <h3>Pièce prête à usiner</h3>
         <p class="desc">Tout ce qu'il faut à l'atelier pour fabriquer une pièce simple.</p>
-        <div class="amount"><small>dès</small>39 €<sub>HT</sub></div>
-        <p class="save mono">au lieu de 50 € à l'unité</p>
+        <div class="amount"><small>dès</small>39 €<sub>HT</sub></div>
+        <p class="save mono">au lieu de 50 € à l'unité</p>
         <ul><li>Modèle 3D natif + STEP</li><li>Plan de définition coté (PDF)</li><li>Programme FAO pour votre machine</li><li>2 cycles de modifications inclus</li></ul>
         <a class="btn btn-primary magnetic" href="#contact" data-offer="Pack pièce prête à usiner">Choisir ce pack <span class="arrow">→</span></a>
       </div>
@@ -613,11 +625,11 @@
         <h3>Calcul &amp; fabrication</h3>
         <p class="desc">Vérifier la pièce et préparer l'usinage.</p>
         <ul class="rates">
-          <li><span>Note de calcul RDM<small>Excel ou manuscrite</small></span><b><i>dès</i>25 €</b></li>
-          <li><span>Simulation + rapport<small>Fusion 360, statique</small></span><b><i>dès</i>35 €</b></li>
-          <li><span>Programme FAO<small>Avec vos outils</small></span><b><i>dès</i>25 €</b></li>
-          <li><span>Choix outils &amp; conditions de coupe<small>En complément de la FAO</small></span><b><i>+</i>10 €</b></li>
-          <li><span>Gamme d'usinage<small>Contrats de phase</small></span><b><i>dès</i>20 €</b></li>
+          <li><span>Note de calcul RDM<small>Excel ou manuscrite</small></span><b><i>dès</i>25 €</b></li>
+          <li><span>Simulation + rapport<small>Fusion 360, statique</small></span><b><i>dès</i>35 €</b></li>
+          <li><span>Programme FAO<small>Avec vos outils</small></span><b><i>dès</i>25 €</b></li>
+          <li><span>Choix outils &amp; conditions de coupe<small>En complément de la FAO</small></span><b><i>+</i>10 €</b></li>
+          <li><span>Gamme d'usinage<small>Contrats de phase</small></span><b><i>dès</i>20 €</b></li>
         </ul>
         <a class="btn magnetic" href="#contact" data-offer="Calcul & fabrication">Demander un devis <span class="arrow">→</span></a>
       </div>
@@ -706,7 +718,7 @@
         <div class="faq-a"><p>Un croquis coté (même à main levée), des photos avec quelques mesures, un plan existant ou la pièce elle-même. Indiquez aussi la matière et le procédé prévus. Pour la FAO, précisez votre machine, sa commande numérique et vos outils.</p></div>
       </div>
       <div class="faq-item reveal-faq">
-        <button class="faq-q" aria-expanded="false">Travaillez-vous avec des clients à l'étranger ?<span class="pm"></span></button>
+<button class="faq-q" aria-expanded="false">Travaillez-vous avec des clients à l'étranger ?<span class="pm"></span></button>
         <div class="faq-a"><p>Oui, tout se fait à distance : échanges par e-mail ou messagerie, fichiers envoyés par lien de téléchargement, paiement international. Où que soit votre atelier, le fonctionnement est le même.</p></div>
       </div>
       <div class="faq-item reveal-faq">
@@ -832,16 +844,17 @@
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> REKA3D — Tous droits réservés</span>
       <span class="mono">SolidWorks et Fusion 360 sont des marques de leurs propriétaires respectifs.</span>
-      <span class="country mono">VERSION : <b>INTERNATIONAL</b> · <a href="maroc/">MAROC</a></span>
+      <span class="country mono">VERSION : <a href="./" class="on" aria-current="page">INTERNATIONAL</a> · <a href="ma/fr/">MAROC</a> · <a href="dz/fr/">ALGÉRIE</a> · <a href="tn/fr/">TUNISIE</a></span>
       <a href="#top" class="to-top mono">HAUT DE PAGE ↑</a>
     </div>
   </div>
 </footer>
 
-<script src="vendor/three.min.js"></script>
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="scene3d.js"></script>
-<script src="main.js"></script>
+<script>window.SITE = {"lang": "fr", "country": "intl", "locale": "fr-FR", "step": 5, "pricing": {"part": 15, "perPart": {"plan": 10, "dxf": 8, "render": 15, "fao": 25, "tools": 10}, "flat": {"calc": 25, "sim": 35}, "quoteAbove": 400}, "t": {"steps": ["ESQUISSE COTÉE", "MODÈLE PARAMÉTRIQUE", "RENDU PHOTORÉALISTE", "SIMULATION"], "estBig": "Projet important : tarif dégressif sur devis", "estDays": "Délai précisé dans votre devis", "cx": {"1": "simple", "1.8": "moyenne", "3": "complexe"}, "estLine": "Estimation : {n} pièce(s), complexité {cx}", "offer": "Offre : ", "svc": {"model": "Modélisation 3D", "plan": "Mise en plan", "dxf": "DXF", "render": "Rendus", "fao": "Programmation FAO", "calc": "Calcul / simulation"}, "opt": {"plan": "mise en plan", "dxf": "DXF", "render": "rendu", "fao": "programme FAO", "tools": "choix des outils", "calc": "note de calcul", "sim": "simulation", "prio": "prioritaire"}, "mail": {"subject": "Demande de devis", "name": "Nom", "email": "E-mail", "company": "Société", "services": "Prestations", "delay": "Délai", "tbd": "à définir", "attach": "(Pensez à joindre vos plans, photos ou fichiers 3D.)"}, "tax": "HT"}};</script>
+<script src="./vendor/three.min.js"></script>
+<script src="./vendor/gsap.min.js"></script>
+<script src="./vendor/ScrollTrigger.min.js"></script>
+<script src="./scene3d.js"></script>
+<script src="./main.js"></script>
 </body>
 </html>

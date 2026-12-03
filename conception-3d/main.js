@@ -16,6 +16,22 @@
     quoteAbove: 400                             // au-delà : mention "sur devis"
   };
 
+  /* Textes et prix propres à chaque page (pays / langue), injectés par site-src/build.py */
+  var SITE = window.SITE || {};
+  if (SITE.pricing) { PRICING.part = SITE.pricing.part; PRICING.perPart = SITE.pricing.perPart; PRICING.flat = SITE.pricing.flat; PRICING.quoteAbove = SITE.pricing.quoteAbove; }
+  var T = SITE.t || {};
+  T.steps = T.steps || ['ESQUISSE COTÉE', 'MODÈLE PARAMÉTRIQUE', 'RENDU PHOTORÉALISTE', 'SIMULATION'];
+  T.estBig = T.estBig || 'Projet important : tarif dégressif sur devis';
+  T.estDays = T.estDays || 'Délai précisé dans votre devis';
+  T.cx = T.cx || PRICING.complexity;
+  T.estLine = T.estLine || 'Estimation : {n} pièce(s), complexité {cx}';
+  T.offer = T.offer || 'Offre : ';
+  T.tax = T.tax || 'HT';
+  T.svc = T.svc || { model: 'Modélisation 3D', plan: 'Mise en plan', dxf: 'DXF', render: 'Rendus', fao: 'Programmation FAO', calc: 'Calcul / simulation' };
+  T.opt = T.opt || { plan: 'mise en plan', dxf: 'DXF', render: 'rendu', fao: 'programme FAO', tools: 'choix des outils', calc: 'note de calcul', sim: 'simulation', prio: 'prioritaire' };
+  T.mail = T.mail || { subject: 'Demande de devis', name: 'Nom', email: 'E-mail', company: 'Société', services: 'Prestations', delay: 'Délai', tbd: 'à définir', attach: '(Pensez à joindre vos plans, photos ou fichiers 3D.)' };
+  var RTL = document.documentElement.dir === 'rtl';
+
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var root = document.documentElement;
@@ -239,7 +255,7 @@
   /* =========================================================
      Section pipeline : changement de mode 3D au scroll
      ========================================================= */
-  var STEP_NAMES = ['ESQUISSE COTÉE', 'MODÈLE PARAMÉTRIQUE', 'RENDU PHOTORÉALISTE', 'SIMULATION'];
+  var STEP_NAMES = T.steps;
   var steps = $$('.pipe-step'), ind = $$('#pipeInd i');
   function activateStep(i) {
     steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
@@ -365,7 +381,7 @@
   var estParts = $('#estParts'), estCx = $('#estCx'), estOpts = $('#estOpts');
   var cx = 1, shown = { lo: 0, hi: 0 };
   var CUR = document.body.getAttribute('data-currency') || '€', RATE = +document.body.getAttribute('data-rate') || 1;
-  function fmt(n) { return Math.round(n).toLocaleString('fr-FR'); }
+  function fmt(n) { return Math.round(n).toLocaleString(SITE.locale || 'fr-FR'); }
   function estimate() {
     var n = +estParts.value;
     $('#estPartsVal').textContent = n;
@@ -380,8 +396,8 @@
     var total = unit * cx * Math.pow(n, 0.85) + flat * cx;   // dégressif avec le nombre de pièces
     if (prio) total *= PRICING.priority;
     total *= RATE;                                        // conversion dans la devise de la page
-    var step = 5 * RATE, lo = Math.max(step, Math.round(total * 0.9 / step) * step), hi = Math.max(lo + step, Math.round(total * 1.2 / step) * step);
-    $('#estDays').textContent = hi > PRICING.quoteAbove * RATE ? 'Projet important : tarif dégressif sur devis' : 'Délai précisé dans votre devis';
+    var step = SITE.step || 5 * RATE, lo = Math.max(step, Math.round(total * 0.9 / step) * step), hi = Math.max(lo + step, Math.round(total * 1.2 / step) * step);
+    $('#estDays').textContent = hi > PRICING.quoteAbove * RATE ? T.estBig : T.estDays;
     if (motion) {
       G.to(shown, { lo: lo, hi: hi, duration: 0.6, ease: 'power3.out', overwrite: true, onUpdate: function () { $('#estLow').textContent = fmt(shown.lo); $('#estHigh').textContent = fmt(shown.hi); } });
     } else { $('#estLow').textContent = fmt(lo); $('#estHigh').textContent = fmt(hi); }
@@ -393,7 +409,7 @@
     b.addEventListener('click', function () {
       cx = +b.getAttribute('data-v');
       $$('button', estCx).forEach(function (o) { o.classList.toggle('on', o === b); o.setAttribute('aria-checked', o === b); });
-      $('.pill', estCx).style.transform = 'translateX(' + (i * 100) + '%)';
+      $('.pill', estCx).style.transform = 'translateX(' + (RTL ? -i * 100 : i * 100) + '%)';
       estimate();
     });
   });
@@ -406,14 +422,14 @@
     (services || []).forEach(function (s) { var c = $('#fServices input[value="' + s + '"]'); if (c) c.checked = true; });
   }
   $('#estCta').addEventListener('click', function () {
-    var r = estimate(), opts = [], sv = ['Modélisation 3D'];
-    var map = { plan: 'Mise en plan', dxf: 'DXF', render: 'Rendus', fao: 'Programmation FAO', calc: 'Calcul / simulation', sim: 'Calcul / simulation' };
-    var label = { plan: 'mise en plan', dxf: 'DXF', render: 'rendu', fao: 'programme FAO', tools: 'choix des outils', calc: 'note de calcul', sim: 'simulation', prio: 'prioritaire' };
+    var r = estimate(), opts = [], sv = [T.svc.model];
+    var map = { plan: T.svc.plan, dxf: T.svc.dxf, render: T.svc.render, fao: T.svc.fao, calc: T.svc.calc, sim: T.svc.calc };
+    var label = T.opt;
     $$('input:checked', estOpts).forEach(function (c) { opts.push(label[c.value]); if (map[c.value] && sv.indexOf(map[c.value]) < 0) sv.push(map[c.value]); });
-    prefill('Estimation : ' + r.n + ' pièce(s), complexité ' + PRICING.complexity[cx] + (opts.length ? ', ' + opts.join(', ') : '') + ' → ' + r.lo + '–' + r.hi + ' ' + CUR + ' HT.', sv);
+    prefill(T.estLine.replace('{n}', r.n).replace('{cx}', T.cx[cx]) + (opts.length ? ', ' + opts.join(', ') : '') + ' → ' + fmt(r.lo) + '–' + fmt(r.hi) + ' ' + CUR + ' ' + T.tax + '.', sv);
   });
   $$('[data-offer]').forEach(function (b) {
-    b.addEventListener('click', function () { prefill('Offre : ' + b.getAttribute('data-offer') + ' — '); });
+    b.addEventListener('click', function () { prefill(T.offer + b.getAttribute('data-offer') + ' — '); });
   });
 
   /* =========================================================
@@ -452,17 +468,18 @@
       return;
     }
     var services = $$('#fServices input:checked').map(function (c) { return c.value; });
-    var subject = 'Demande de devis' + (services.length ? ' — ' + services.join(', ') : '');
+    var M = T.mail, sep = SITE.lang === 'fr' || !SITE.lang ? ' : ' : ': ';
+    var subject = M.subject + (services.length ? ' — ' + services.join(', ') : '');
     var body = [
-      'Nom : ' + name.value.trim(),
-      'E-mail : ' + mail.value.trim(),
-      $('#fCompany').value.trim() ? 'Société : ' + $('#fCompany').value.trim() : null,
-      'Prestations : ' + (services.join(', ') || 'à définir'),
-      'Délai : ' + $('#fDelay').value,
+      M.name + sep + name.value.trim(),
+      M.email + sep + mail.value.trim(),
+      $('#fCompany').value.trim() ? M.company + sep + $('#fCompany').value.trim() : null,
+      M.services + sep + (services.join(', ') || M.tbd),
+      M.delay + sep + $('#fDelay').value,
       '',
       msg.value.trim(),
       '',
-      '(Pensez à joindre vos plans, photos ou fichiers 3D.)'
+      M.attach
     ].filter(function (l) { return l !== null; }).join('\n');
     window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     success.classList.add('on');
