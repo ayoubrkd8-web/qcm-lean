@@ -12,10 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="fr" href="./">
+<link rel="alternate" hreflang="fr-MA" href="maroc/">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body data-currency="€" data-rate="1">
 
 <!-- ============ LOADER ============ -->
 <div class="loader" id="loader" aria-hidden="true">
@@ -83,10 +85,9 @@
   <a href="#services">Services <small>01</small></a>
   <a href="#pipeline">Méthode 3D <small>02</small></a>
   <a href="#livrables">Livrables <small>03</small></a>
-  <a href="#apropos">À propos <small>04</small></a>
-  <a href="#tarifs">Tarifs <small>06</small></a>
-  <a href="#faq">FAQ <small>07</small></a>
-  <a href="#contact">Contact <small>08</small></a>
+  <a href="#tarifs">Tarifs <small>05</small></a>
+  <a href="#faq">FAQ <small>06</small></a>
+  <a href="#contact">Contact <small>07</small></a>
 </div>
 
 <main>
@@ -274,7 +275,7 @@
       <p class="reveal">Des prestations complémentaires, directement utiles à l'atelier.</p>
     </div>
     <div class="extras">
-      <div class="extra reveal-extra"><span class="k">A</span><div><h4>Rétro-conception</h4><p>Une pièce cassée ou sans plan ? Relevé de cotes sur la pièce ou à partir de photos, puis remodélisation.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">A</span><div><h4>Pièces de rechange</h4><p>Pièce importée trop chère, cassée ou introuvable ? Je la remodélise à partir de l'original pour que vous l'usiniez localement.</p></div></div>
       <div class="extra reveal-extra"><span class="k">B</span><div><h4>Gammes d'usinage</h4><p>Ordre des phases, mises en position et contrats de phase pour préparer la fabrication.</p></div></div>
       <div class="extra reveal-extra"><span class="k">C</span><div><h4>Outils &amp; conditions de coupe</h4><p>Choix des outils, vitesses de coupe et avances adaptés à votre matière et à votre machine.</p></div></div>
       <div class="extra reveal-extra"><span class="k">D</span><div><h4>Plans papier → 3D</h4><p>Reprise de vieux plans, scans ou DWG 2D en modèles 3D et plans propres.</p></div></div>
@@ -553,30 +554,12 @@
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section class="section" id="apropos" style="padding-bottom:20px">
-  <div class="wrap about">
-    <div>
-      <span class="eyebrow">04 — À propos</span>
-      <h2 class="h2" data-split>Un profil <em>atelier</em> derrière l'écran.</h2>
-    </div>
-    <div class="about-body">
-      <p class="lead reveal">Formé en Génie Mécanique et Productique (GMP) et aujourd'hui en dernière année d'école d'ingénieur, je conçois des pièces pensées pour être usinées : cotation lisible, tolérances réalistes, choix compatibles avec vos machines.</p>
-      <div class="about-points">
-        <div class="ap reveal"><b>Conception orientée fabrication</b><span>Je pense usinage dès la modélisation : prise de pièce, outils, accessibilité.</span></div>
-        <div class="ap reveal"><b>SolidWorks &amp; Fusion 360</b><span>SolidWorks pour la conception et la mise en plan, Fusion 360 pour la simulation et la FAO.</span></div>
-        <div class="ap reveal"><b>100 % à distance</b><span>Pour les ateliers et industriels qui usinent beaucoup mais n'ont pas de bureau d'études.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ PROCESS ============ -->
 <section class="section" id="processus">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">05 — Processus</span>
+        <span class="eyebrow">04 — Processus</span>
         <h2 class="h2" data-split>Simple, <em>transparent,</em> rapide.</h2>
       </div>
       <p class="lead reveal">Un interlocuteur unique du premier croquis à la livraison. Vous savez à chaque étape où en est votre projet.</p>
@@ -598,7 +581,7 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">06 — Tarifs</span>
+        <span class="eyebrow">05 — Tarifs</span>
         <h2 class="h2" data-split>Petits travaux, <em>prix clairs.</em></h2>
       </div>
       <p class="lead reveal">Prix de départ HT en euros, pour une pièce simple. Le prix final dépend de la complexité et vous est confirmé dans un devis gratuit, avant tout démarrage.</p>
@@ -649,6 +632,20 @@
       <a class="btn btn-primary magnetic" href="#contact" data-offer="Projet sur devis">Demander un devis <span class="arrow">→</span></a>
     </div>
 
+    <div class="pay reveal">
+      <div class="pay-head">
+        <span class="eyebrow">Paiement sécurisé</span>
+        <h3>Vous payez en confiance.</h3>
+        <p>Devis et facture officiels, et vous validez le travail avant de régler le solde.</p>
+      </div>
+      <div class="pay-grid">
+        <div class="pay-item"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></i><b>Carte bancaire</b><span>Paiement en ligne via PayPal, même sans compte. Vos données bancaires ne me sont jamais transmises.</span></div>
+        <div class="pay-item"><i><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></i><b>Virement bancaire</b><span>Virement international (SWIFT) avec devis et facture pour votre comptabilité.</span></div>
+        <div class="pay-item"><i><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i><b>Aperçu avant le solde</b><span>Captures et plans PDF à valider avant de payer le solde. Les fichiers sources suivent le paiement.</span></div>
+        <div class="pay-item"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><b>Acompte limité</b><span>30 % à la commande pour un nouveau client, le reste seulement après votre validation.</span></div>
+      </div>
+    </div>
+
     <div class="estimator reveal" id="estimator">
       <div>
         <h3>Estimation express</h3>
@@ -683,7 +680,7 @@
       <div class="est-out">
         <div>
           <span class="lbl">Estimation indicative</span>
-          <div class="est-price"><span id="estLow">25</span>–<span id="estHigh">30</span> € <small>HT</small></div>
+          <div class="est-price"><span id="estLow">25</span>–<span id="estHigh">30</span> <span id="estCur">€</span> <small>HT</small></div>
           <div class="est-days" id="estDays">Délai précisé dans votre devis</div>
         </div>
         <div>
@@ -699,7 +696,7 @@
 <section class="section" id="faq" style="padding-top:40px">
   <div class="wrap faq-grid">
     <div>
-      <span class="eyebrow">07 — FAQ</span>
+      <span class="eyebrow">06 — FAQ</span>
       <h2 class="h2" data-split>Questions <em>fréquentes.</em></h2>
       <p class="lead reveal" style="margin-top:24px">Une autre question ? <a href="#contact" class="accent">Écrivez-moi</a>, je réponds rapidement.</p>
     </div>
@@ -734,7 +731,7 @@
       </div>
       <div class="faq-item reveal-faq">
         <button class="faq-q" aria-expanded="false">Comment se passe le paiement ?<span class="pm"></span></button>
-        <div class="faq-a"><p>Devis gratuit. Pour une première commande, un acompte de 50 % est demandé au lancement et le solde à la livraison des fichiers. Paiement par virement international, PayPal ou Wise.</p></div>
+        <div class="faq-a"><p>Devis gratuit, puis facture officielle. Pour une première commande, un acompte de 30 % est demandé au lancement. Vous recevez ensuite des captures et des plans PDF à valider, et vous réglez le solde avant de recevoir les fichiers sources. Paiement par carte bancaire (via PayPal) ou par virement bancaire international.</p></div>
       </div>
       <div class="faq-item reveal-faq">
         <button class="faq-q" aria-expanded="false">À qui appartiennent les fichiers ?<span class="pm"></span></button>
@@ -748,7 +745,7 @@
 <section class="section" id="contact" style="padding-top:40px">
   <div class="wrap contact">
     <div>
-      <span class="eyebrow">08 — Contact</span>
+      <span class="eyebrow">07 — Contact</span>
       <h2 class="contact-title" data-split>Un projet ? <span class="accent">Parlons cotes.</span></h2>
       <div class="contact-info">
         <div class="ci reveal"><i><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg></i><a href="mailto:contact@votre-domaine.fr" id="contactMail">contact@votre-domaine.fr</a></div>
@@ -827,7 +824,7 @@
       </div>
       <div class="footer-cols">
         <div><h4>Services</h4><a href="#services">Modélisation 3D</a><a href="#services">Mise en plan</a><a href="#services">Fichiers DXF</a><a href="#services">Rendus</a><a href="#services">Calcul &amp; simulation</a><a href="#services">Programmation FAO</a></div>
-        <div><h4>Infos</h4><a href="#apropos">À propos</a><a href="#processus">Processus</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+        <div><h4>Infos</h4><a href="#processus">Processus</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
         <div><h4>Légal</h4><a href="#">Mentions légales</a><a href="#">CGV</a><a href="#">Confidentialité</a></div>
       </div>
     </div>
@@ -835,6 +832,7 @@
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> REKA3D — Tous droits réservés</span>
       <span class="mono">SolidWorks et Fusion 360 sont des marques de leurs propriétaires respectifs.</span>
+      <span class="country mono">VERSION : <b>INTERNATIONAL</b> · <a href="maroc/">MAROC</a></span>
       <a href="#top" class="to-top mono">HAUT DE PAGE ↑</a>
     </div>
   </div>

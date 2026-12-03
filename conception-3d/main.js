@@ -364,6 +364,7 @@
      ========================================================= */
   var estParts = $('#estParts'), estCx = $('#estCx'), estOpts = $('#estOpts');
   var cx = 1, shown = { lo: 0, hi: 0 };
+  var CUR = document.body.getAttribute('data-currency') || '€', RATE = +document.body.getAttribute('data-rate') || 1;
   function fmt(n) { return Math.round(n).toLocaleString('fr-FR'); }
   function estimate() {
     var n = +estParts.value;
@@ -378,8 +379,9 @@
     });
     var total = unit * cx * Math.pow(n, 0.85) + flat * cx;   // dégressif avec le nombre de pièces
     if (prio) total *= PRICING.priority;
-    var lo = Math.max(5, Math.round(total * 0.9 / 5) * 5), hi = Math.max(lo + 5, Math.round(total * 1.2 / 5) * 5);
-    $('#estDays').textContent = hi > PRICING.quoteAbove ? 'Projet important : tarif dégressif sur devis' : 'Délai précisé dans votre devis';
+    total *= RATE;                                        // conversion dans la devise de la page
+    var step = 5 * RATE, lo = Math.max(step, Math.round(total * 0.9 / step) * step), hi = Math.max(lo + step, Math.round(total * 1.2 / step) * step);
+    $('#estDays').textContent = hi > PRICING.quoteAbove * RATE ? 'Projet important : tarif dégressif sur devis' : 'Délai précisé dans votre devis';
     if (motion) {
       G.to(shown, { lo: lo, hi: hi, duration: 0.6, ease: 'power3.out', overwrite: true, onUpdate: function () { $('#estLow').textContent = fmt(shown.lo); $('#estHigh').textContent = fmt(shown.hi); } });
     } else { $('#estLow').textContent = fmt(lo); $('#estHigh').textContent = fmt(hi); }
@@ -408,7 +410,7 @@
     var map = { plan: 'Mise en plan', dxf: 'DXF', render: 'Rendus', fao: 'Programmation FAO', calc: 'Calcul / simulation', sim: 'Calcul / simulation' };
     var label = { plan: 'mise en plan', dxf: 'DXF', render: 'rendu', fao: 'programme FAO', tools: 'choix des outils', calc: 'note de calcul', sim: 'simulation', prio: 'prioritaire' };
     $$('input:checked', estOpts).forEach(function (c) { opts.push(label[c.value]); if (map[c.value] && sv.indexOf(map[c.value]) < 0) sv.push(map[c.value]); });
-    prefill('Estimation : ' + r.n + ' pièce(s), complexité ' + PRICING.complexity[cx] + (opts.length ? ', ' + opts.join(', ') : '') + ' → ' + r.lo + '–' + r.hi + ' € HT.', sv);
+    prefill('Estimation : ' + r.n + ' pièce(s), complexité ' + PRICING.complexity[cx] + (opts.length ? ', ' + opts.join(', ') : '') + ' → ' + r.lo + '–' + r.hi + ' ' + CUR + ' HT.', sv);
   });
   $$('[data-offer]').forEach(function (b) {
     b.addEventListener('click', function () { prefill('Offre : ' + b.getAttribute('data-offer') + ' — '); });
