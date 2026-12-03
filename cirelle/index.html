@@ -1,0 +1,1038 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cirelle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Bougies parfumées coulées à la main, aux palettes couture : Rose Boudoir, Perle d'Ivoire, Caramel Sellier. Cire de soja, personnalisation, coffrets cadeaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : vitrine éditoriale — héros asymétrique, grille produit 3 colonnes, configurateur en split, tiroir panier latéral */
+:root{
+  --bg:#FBF7F6; --surface:#FFFFFF; --ink:#1F1A1D; --muted:#6E6368; --line:#E9DFE1;
+  --accent:#9A2F57; --accent-ink:#FFFFFF; --soft:#F5E6EA; --gold:#B08A4E;
+  --rose:#F2C4D3; --rose-dk:#1F1A1D; --perle:#D9D7D4; --perle-dk:#8F8C88; --caramel:#C08A5B; --caramel-dk:#5B3A24;
+  --display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body:"Jost", "Futura", "Avenir Next", system-ui, sans-serif;
+  --mono:"DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:14px; --shadow:0 18px 40px -22px rgba(60,20,35,.35);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17121A; --surface:#211A24; --ink:#F4ECEF; --muted:#B5A8AE; --line:#3A2F3C;
+  --accent:#E07AA0; --accent-ink:#1A1018; --soft:#2C2130; --gold:#D3AF72; color-scheme:dark; --shadow:0 18px 40px -22px rgba(0,0,0,.7);}}
+:root[data-theme="dark"]{
+  --bg:#17121A; --surface:#211A24; --ink:#F4ECEF; --muted:#B5A8AE; --line:#3A2F3C;
+  --accent:#E07AA0; --accent-ink:#1A1018; --soft:#2C2130; --gold:#D3AF72; color-scheme:dark; --shadow:0 18px 40px -22px rgba(0,0,0,.7);}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;font-weight:400;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:.85rem 1.4rem;border-radius:999px;font-weight:500;letter-spacing:.02em;text-decoration:none;transition:transform .2s, background .2s, color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 2rem;margin-bottom:2.2rem}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.sec-head h2 em{color:var(--accent)}
+.sec-head p{max-width:42ch;color:var(--muted)}
+
+/* Bandeau Noël */
+.promo{background:var(--ink);color:var(--bg);font-size:.86rem}
+.promo .wrap{display:flex;gap:.6rem 1.4rem;justify-content:center;align-items:center;flex-wrap:wrap;padding-block:.55rem;text-align:center}
+.promo b{font-family:var(--mono);font-weight:500;letter-spacing:.06em}
+
+/* Header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:1.5rem;height:68px}
+.logo{font-family:var(--display);font-size:1.55rem;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.logo i{color:var(--accent)}
+nav.main{display:flex;gap:1.6rem;margin-left:auto}
+nav.main a{text-decoration:none;font-size:.95rem;color:var(--muted);transition:color .2s}
+nav.main a:hover{color:var(--ink)}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;height:42px;min-width:42px;padding:0 .9rem;display:inline-flex;align-items:center;gap:.45rem}
+.cart-btn .count{font-family:var(--mono);font-size:.78rem;background:var(--accent);color:var(--accent-ink);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px}
+.cart-btn.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.12)}}
+.menu-btn{display:none}
+@media (max-width:860px){nav.main{display:none}.menu-btn{display:inline-flex;margin-left:auto}
+  nav.main.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--bg);padding:1rem max(16px,env(safe-area-inset-left,0px)) 1.4rem;border-bottom:1px solid var(--line);gap:1rem}}
+
+/* Hero */
+.hero{padding-block:clamp(2.5rem,6vw,5rem) clamp(3rem,6vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.7rem,7vw,5.6rem);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lede{font-size:1.12rem;color:var(--muted);max-width:44ch;margin-top:1.4rem}
+.hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.hero .facts{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.hero .facts div{display:grid}
+.hero .facts b{font-family:var(--display);font-size:1.8rem;font-weight:400}
+.hero .facts span{font-size:.82rem;color:var(--muted)}
+.stage{position:relative;aspect-ratio:1/1;max-width:100%;border-radius:50% 50% var(--r) var(--r);background:radial-gradient(120% 90% at 50% 100%,var(--soft),transparent 70%);display:flex;align-items:flex-end;justify-content:center;gap:4%;padding-bottom:8%}
+.stage svg{filter:drop-shadow(0 18px 18px rgba(60,20,35,.18))}
+.stage .c1{width:30%;transform:translateY(-4%)}
+.stage .c2{width:36%}
+.stage .c3{width:28%;transform:translateY(-8%)}
+.stage .tag{position:absolute;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;background:var(--surface);border:1px solid var(--line);padding:.35rem .7rem;border-radius:999px;box-shadow:var(--shadow)}
+.stage .t1{top:14%;left:2%}.stage .t2{top:6%;right:8%}.stage .t3{bottom:4%;right:0}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:520px;margin-inline:auto;width:100%}}
+
+/* Flame */
+.flame{transform-origin:50% 100%;animation:flicker 2.6s ease-in-out infinite}
+.flame.b{animation-duration:3.1s;animation-delay:-.8s}
+.flame.c{animation-duration:2.2s;animation-delay:-1.4s}
+@keyframes flicker{0%,100%{transform:scale(1,1) rotate(-1deg)}25%{transform:scale(.94,1.06) rotate(1.5deg)}50%{transform:scale(1.04,.96) rotate(-.5deg)}75%{transform:scale(.97,1.04) rotate(1deg)}}
+.glow{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+
+/* Marquee */
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--surface)}
+.ticker .track{display:flex;gap:3rem;width:max-content;padding-block:1rem;animation:scroll 38s linear infinite}
+.ticker span{font-family:var(--display);font-style:italic;font-size:1.25rem;white-space:nowrap;display:inline-flex;align-items:center;gap:3rem}
+.ticker span::after{content:"✦";font-style:normal;color:var(--gold);font-size:.9rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Palettes */
+.palettes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.pal{position:relative;border-radius:var(--r);padding:1.6rem;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid var(--line);text-align:left;background:var(--surface);transition:transform .3s, box-shadow .3s}
+.pal:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.pal .sw{display:flex;gap:.4rem}
+.pal .sw i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+.pal h3{font-size:2rem;margin-top:1.2rem}
+.pal p{color:var(--muted);font-size:.95rem;margin-top:.5rem}
+.pal .more{font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;margin-top:1.4rem;color:var(--accent)}
+.pal .bgpat{position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;opacity:.9}
+@media (max-width:860px){.palettes{grid-template-columns:1fr}}
+
+/* Boutique */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}
+.chip{border:1px solid var(--line);background:var(--surface);padding:.5rem 1rem;border-radius:999px;font-size:.9rem;transition:all .2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s, box-shadow .3s;animation:rise .5s both}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+@keyframes rise{from{transform:translateY(12px)}to{transform:none}}
+.card .pic{position:relative;aspect-ratio:4/3.4;display:grid;place-items:center;padding:1rem 1rem 0}
+.card .pic svg{height:88%;width:auto;transition:transform .4s}
+.card:hover .pic svg{transform:scale(1.04) rotate(-1deg)}
+.card .badge{position:absolute;top:.9rem;left:.9rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:.3rem .6rem;border-radius:999px}
+.card .body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;flex:1;border-top:1px solid var(--line)}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.card h3{font-size:1.45rem}
+.card .price{font-family:var(--mono);font-size:1rem;white-space:nowrap}
+.card .notes{color:var(--muted);font-size:.9rem}
+.card .meta{display:flex;gap:.9rem;font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.card .actions{display:flex;gap:.6rem;margin-top:auto;padding-top:.6rem}
+.card .actions .btn{flex:1;justify-content:center;padding:.7rem 1rem}
+.size-sel{display:flex;gap:.35rem}
+.size-sel button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:.3rem .55rem;font-family:var(--mono);font-size:.75rem}
+.size-sel button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+
+/* Configurateur */
+.studio{background:var(--soft)}
+.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media (max-width:900px){.studio-grid{grid-template-columns:1fr}}
+.preview{position:sticky;top:96px;background:var(--surface);border-radius:var(--r);border:1px solid var(--line);padding:2rem;display:grid;place-items:center;min-height:440px}
+.preview svg{width:min(260px,70%);height:auto}
+.preview .label-out{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:1rem;text-align:center}
+.form{display:grid;gap:1.4rem;min-width:0}
+.field{display:grid;gap:.55rem}
+.field > label,.field > .lbl{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.6rem .9rem;display:flex;align-items:center;gap:.55rem;font-size:.92rem;transition:border-color .2s}
+.opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt .dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.colors{display:flex;gap:1rem;flex-wrap:wrap}
+.colors label{display:flex;align-items:center;gap:.5rem;font-size:.9rem}
+input[type="color"]{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer}
+input[type="color"]::-webkit-color-swatch-wrapper{padding:3px}
+input[type="color"]::-webkit-color-swatch{border:none;border-radius:50%}
+input[type="text"],input[type="email"],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.total-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.total-bar .sum{font-family:var(--display);font-size:2rem}
+.total-bar small{display:block;color:var(--muted);font-size:.82rem}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+.step{border-top:1px solid var(--ink);padding-top:1.1rem}
+.step .n{font-family:var(--mono);font-size:.78rem;color:var(--accent)}
+.step h3{font-size:1.4rem;margin:.4rem 0 .5rem}
+.step p{color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.story{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center;margin-bottom:4rem}
+.story blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25}
+.story blockquote footer{font-family:var(--mono);font-style:normal;font-size:.78rem;color:var(--muted);margin-top:1rem;letter-spacing:.08em}
+.story p{color:var(--muted);margin-bottom:1rem}
+@media (max-width:860px){.story{grid-template-columns:1fr}}
+
+/* Coffrets */
+.gifts{display:grid;grid-template-columns:1.3fr 1fr;gap:1.4rem}
+.gift{border-radius:var(--r);padding:2rem;display:flex;flex-direction:column;gap:1rem;justify-content:space-between;min-height:300px;border:1px solid var(--line);background:var(--surface)}
+.gift.big{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gift.big .eyebrow{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.gift h3{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+.gift .countdown{display:flex;gap:1rem;font-family:var(--mono)}
+.gift .countdown div{display:grid;text-align:center}
+.gift .countdown b{font-size:1.8rem;font-weight:500}
+.gift .countdown span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.gift.big .btn{background:var(--bg);color:var(--ink);border-color:var(--bg);align-self:flex-start}
+@media (max-width:860px){.gifts{grid-template-columns:1fr}}
+
+/* Avis */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;display:grid;gap:.8rem}
+.review .stars{color:var(--gold);letter-spacing:.15em}
+.review p{font-family:var(--display);font-size:1.15rem;line-height:1.4}
+.review small{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.placeholder-note{font-family:var(--mono);font-size:.72rem;color:var(--accent);border:1px dashed var(--accent);padding:.5rem .8rem;border-radius:8px;display:inline-block;margin-bottom:1.2rem}
+@media (max-width:860px){.reviews{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-size:1.1rem;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-size:1.3rem;transition:transform .25s;color:var(--accent)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin-top:.7rem;max-width:68ch}
+
+/* Newsletter + footer */
+.news{background:var(--accent);color:var(--accent-ink)}
+.news .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.news h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.news form{display:flex;gap:.6rem;flex-wrap:wrap}
+.news input{flex:1 1 220px;border-color:transparent}
+.news .btn{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (max-width:860px){.news .wrap{grid-template-columns:1fr}}
+footer.site{padding-block:3.5rem 2.5rem;border-top:1px solid var(--line);font-size:.92rem}
+footer.site .cols{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
+footer.site h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .8rem;font-weight:500}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+footer.site a{text-decoration:none;color:var(--muted)}
+footer.site a:hover{color:var(--ink)}
+.legal{margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;display:grid;gap:.5rem}
+@media (max-width:760px){footer.site .cols{grid-template-columns:1fr 1fr}}
+
+/* Panier */
+.scrim{position:fixed;inset:0;background:rgba(20,10,15,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:90;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer.on{transform:none}
+.drawer .hd{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+.drawer .hd h3{font-size:1.6rem}
+.ship-prog{padding:1rem 1.4rem;border-bottom:1px solid var(--line);font-size:.88rem}
+.ship-prog .bar{height:6px;background:var(--line);border-radius:999px;margin-top:.5rem;overflow:hidden}
+.ship-prog .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .4s}
+.lines{flex:1;overflow:auto;padding:1rem 1.4rem;display:grid;gap:1rem;align-content:start}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:center}
+.line .th{width:64px;height:72px;background:var(--soft);border-radius:10px;display:grid;place-items:center}
+.line .th svg{height:58px;width:auto}
+.line h4{margin:0;font-weight:500;font-size:.98rem}
+.line small{color:var(--muted);font-size:.8rem;display:block}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:.35rem}
+.qty button{border:0;background:none;width:28px;height:28px}
+.qty span{font-family:var(--mono);font-size:.85rem;min-width:18px;text-align:center}
+.line .lp{font-family:var(--mono);font-size:.9rem;text-align:right}
+.line .rm{border:0;background:none;color:var(--muted);font-size:.78rem;text-decoration:underline;padding:0;margin-top:.3rem}
+.empty{text-align:center;color:var(--muted);padding:3rem 1rem;display:grid;gap:1rem;justify-items:center}
+.upsell{margin:0 1.4rem 1rem;padding:1rem;border:1px dashed var(--line);border-radius:12px;display:flex;gap:.8rem;align-items:center;justify-content:space-between;font-size:.88rem}
+.drawer .ft{padding:1.2rem 1.4rem;border-top:1px solid var(--line);display:grid;gap:.6rem}
+.drawer .ft .r{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.9rem}
+.drawer .ft .r.t{font-family:var(--display);font-size:1.5rem}
+.drawer .ft .btn{justify-content:center}
+
+/* Modal + toast */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:1rem}
+.modal .box{background:var(--bg);border-radius:var(--r);max-width:520px;width:100%;padding:2rem;display:grid;gap:1rem;box-shadow:var(--shadow);max-height:90vh;overflow:auto}
+.modal h3{font-size:1.9rem}
+.modal pre{white-space:pre-wrap;font-family:var(--mono);font-size:.8rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:0}
+.modal .btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,calc(100% + 3rem));visibility:hidden;background:var(--ink);color:var(--bg);padding:.8rem 1.3rem;border-radius:999px;z-index:120;font-size:.92rem;transition:transform .35s, visibility .35s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+/* ===== Motion design ===== */
+.split .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+.split .w>span{display:inline-block;animation:wordUp 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 90ms + 120ms)}
+@keyframes wordUp{from{transform:translateY(110%) rotate(5deg)}}
+.hero .lede,.hero .ctas,.hero .facts{animation:fadeUp 1s cubic-bezier(.2,.8,.2,1) both}
+.hero .lede{animation-delay:.55s}.hero .ctas{animation-delay:.7s}.hero .facts{animation-delay:.85s}
+@keyframes fadeUp{from{transform:translateY(24px)}}
+.stage .c1 svg,.stage .c2 svg,.stage .c3 svg{animation:candleIn 1.2s cubic-bezier(.2,.9,.25,1.15) both}
+.stage .c1 svg{animation-delay:.3s}.stage .c2 svg{animation-delay:.15s}.stage .c3 svg{animation-delay:.45s}
+@keyframes candleIn{from{transform:translateY(60%) scale(.9)}}
+.stage .flame{animation:ignite .7s 1.3s cubic-bezier(.3,1.6,.5,1) both, flicker 2.6s 2s ease-in-out infinite}
+.stage .glow{animation:glowIn 1s 1.3s both, glow 2.6s 2.3s ease-in-out infinite}
+@keyframes ignite{from{transform:scale(0,0)}60%{transform:scale(.8,1.25)}}
+@keyframes glowIn{from{opacity:0}}
+.stage .flame.out{animation:none;transform:scale(0);transition:transform .25s ease-in}
+.stage .glow.out{animation:none;opacity:0;transition:opacity .3s}
+.stage .c1,.stage .c2,.stage .c3{cursor:pointer}
+.embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}
+.badge-spin{position:absolute;left:39%;top:4%;width:22%;max-width:120px;filter:none!important;animation:spin 22s linear infinite}
+.badge-spin text{font-family:var(--mono);font-size:7.2px;letter-spacing:1px;fill:var(--ink)}
+.badge-spin .badge-c{font-family:var(--display);font-style:italic;font-size:28px;letter-spacing:0;fill:var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{position:absolute;left:50%;bottom:-1.8rem;transform:translateX(-50%);font-family:var(--mono);font-size:.7rem;color:var(--muted);white-space:nowrap;letter-spacing:.06em}
+.smoke{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--muted);filter:blur(5px);pointer-events:none;opacity:.5}
+.cursor-glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:70;background:radial-gradient(circle,rgba(255,196,120,.22),rgba(255,196,120,0) 65%);mix-blend-mode:soft-light;transition:opacity .4s;opacity:0}
+.cursor-glow.on{opacity:1}
+.card{transform-style:preserve-3d;animation-fill-mode:backwards}
+.card.tilt{transition:transform .12s linear, box-shadow .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.card.tilt .pic svg{transform:translateZ(30px) scale(1.04)}
+.magnetic{transition:transform .25s cubic-bezier(.2,.8,.2,1), background .2s, color .2s}
+.reveal.reveal{transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.pre.pre{transform:translateY(42px)}
+.sec-head h2 em,.pour h2 em{background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 94%/100% 1.5px;transition:background-size 1.1s .35s cubic-bezier(.6,0,.2,1)}
+.sec-head.pre h2 em{background-size:0 1.5px}
+.fly{position:fixed;left:0;top:0;width:44px;height:52px;z-index:110;pointer-events:none}
+.fly svg{width:100%;height:100%}
+.ticker{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+
+/* Coulée pilotée au défilement */
+.pour{padding-block:0;background:var(--surface);border-block:1px solid var(--line)}
+.pour-track{height:340vh;position:relative}
+.pour-sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);height:calc(100vh - 68px - env(safe-area-inset-top,0px));display:flex;align-items:center;overflow:hidden}
+.pour-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;width:100%}
+.pour h2{font-size:clamp(2rem,4.6vw,3.3rem);margin:.5rem 0 1.6rem}
+.pour h2 em{color:var(--accent)}
+.pour-steps{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.pour-steps li{padding:.8rem 0 .8rem 1.2rem;border-left:2px solid var(--line);opacity:.4;transition:opacity .4s,border-color .4s}
+.pour-steps li.on{opacity:1;border-color:var(--accent)}
+.pour-steps .n{font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:.1em}
+.pour-steps h3{font-size:1.4rem;margin:.15rem 0 .3rem}
+.pour-steps p{color:var(--muted);font-size:.95rem;max-width:44ch}
+.pour-pal{display:flex;gap:.5rem;margin-top:1.4rem;flex-wrap:wrap}
+.pour-stage{display:grid;justify-items:center;gap:.6rem;min-width:0}
+.pour-stage svg{width:min(360px,100%);height:auto;max-height:62vh}
+.pour-shadow{fill:var(--ink);opacity:.07}
+.pitch-body{fill:#E9E6E2;stroke:#000;stroke-opacity:.12}
+.pitch-handle{stroke:#CFCBC6;stroke-width:6;stroke-linecap:round}
+.pour-days{font-family:var(--mono);font-size:12px;fill:var(--muted);letter-spacing:1px}
+.pour-temp{font-family:var(--mono);font-size:.82rem;letter-spacing:.08em;color:var(--muted)}
+.pour-bar{width:min(260px,80%);height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.pour-bar i{display:block;height:100%;width:0;background:var(--accent)}
+@media (max-width:860px){
+  .pour-track{height:300vh}
+  .pour-grid{grid-template-columns:1fr;gap:.6rem}
+  .pour h2{margin:.2rem 0 .6rem}
+  .pour-steps li{display:none;padding-block:.2rem}
+  .pour-steps li.on{display:block}
+  .pour-pal{margin-top:.6rem}
+  .pour-stage svg{max-height:42vh}
+}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<div class="promo"><div class="wrap"><span>🎁 Noël : commandez avant le <b>18 DÉC.</b> pour une livraison avant le 24</span><span>Livraison offerte dès <b>49 €</b></span></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="logo">Cir<i>elle</i></a>
+    <nav class="main" id="nav">
+      <a href="#palettes">Palettes</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#studio">Sur-mesure</a>
+      <a href="#coffrets">Coffrets</a>
+      <a href="#atelier">L'atelier</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
+    <button class="icon-btn cart-btn" id="cartBtn" aria-label="Ouvrir le panier">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Atelier de bougies · Coulées à la main en France</p>
+      <h1 class="split"><span class="w" style="--i:0"><span>La</span></span> <span class="w" style="--i:1"><span>couture,</span></span> <em><span class="w" style="--i:2"><span>coulée</span></span></em> <span class="w" style="--i:3"><span>en</span></span> <span class="w" style="--i:4"><span>lumière.</span></span></h1>
+      <p class="lede">Des bougies en cire de soja aux palettes inspirées des codes de la mode : rose boudoir, gris perle, caramel sellier. Chaque pièce est coulée, colorée et emballée à la main, ou créée sur-mesure pour vous.</p>
+      <div class="ctas">
+        <a class="btn magnetic" href="#boutique">Découvrir la boutique</a>
+        <a class="btn ghost magnetic" href="#studio">Créer ma bougie</a>
+      </div>
+      <div class="facts">
+        <div><b>40 h</b><span>de combustion (200 g)</span></div>
+        <div><b>100 %</b><span>cire de soja végétale</span></div>
+        <div><b>48 h</b><span>préparation de commande</span></div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+      <svg class="badge-spin" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">COULÉE À LA MAIN · CIRE DE SOJA · PETITES SÉRIES ·</textPath></text><text x="60" y="68" text-anchor="middle" class="badge-c">C</text></svg>
+      <span class="hint" id="blowHint">Cliquez sur une flamme pour la souffler</span>
+      <span class="tag t1">ROSE BOUDOIR</span>
+      <span class="tag t2">PERLE D'IVOIRE</span>
+      <span class="tag t3">CARAMEL SELLIER</span>
+      <div class="c1" id="heroA"></div>
+      <div class="c2" id="heroB"></div>
+      <div class="c3" id="heroC"></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
+
+<section id="palettes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Trois palettes, <em>une signature</em></h2>
+      <p>Chaque collection a ses couleurs, son parfum et sa matière. Choisissez votre univers, nous coulons le reste.</p>
+    </div>
+    <div class="palettes" id="palGrid"></div>
+  </div>
+</section>
+
+<section id="boutique" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>La <em>boutique</em></h2>
+      <p>Pièces prêtes à expédier sous 48 h. Les éditions limitées sont coulées en séries de 20.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrer les produits"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="studio" class="studio">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Le studio <em>sur-mesure</em></h2>
+      <p>Composez votre bougie : palette, parfum, taille et message sur l'étiquette. Idéal pour un cadeau, un EVJF ou une déco de mariage.</p>
+    </div>
+    <div class="studio-grid">
+      <div class="preview">
+        <div id="studioSvg"></div>
+        <p class="label-out" id="studioLabel"></p>
+      </div>
+      <form class="form" id="studioForm">
+        <div class="field"><span class="lbl">1 · Palette</span><div class="opts" id="sPal"></div></div>
+        <div class="field" id="customColors" hidden>
+          <span class="lbl">Vos couleurs</span>
+          <div class="colors">
+            <label><input type="color" id="cWax" value="#E8C9D6"> Cire</label>
+            <label><input type="color" id="cBand" value="#2A2226"> Ruban</label>
+            <label><input type="color" id="cJar" value="#F7F2EE"> Pot</label>
+          </div>
+        </div>
+        <div class="field"><span class="lbl">2 · Taille</span><div class="opts" id="sSize"></div></div>
+        <div class="field"><label for="sScent">3 · Parfum</label>
+          <select id="sScent"></select></div>
+        <div class="field"><label for="sMsg">4 · Message sur l'étiquette (30 car. max)</label>
+          <input type="text" id="sMsg" maxlength="30" placeholder="Ex. Joyeux Noël Léa" value="Joyeux Noël Léa"></div>
+        <div class="field"><span class="lbl">5 · Finition</span><div class="opts" id="sFin"></div></div>
+        <div class="total-bar">
+          <div><span class="sum" id="sTotal">0 €</span><small>Fabriqué à la commande · expédié sous 5 à 7 jours</small></div>
+          <button class="btn accent" type="submit">Ajouter au panier</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="coffrets">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Offrir <em>Cirelle</em></h2>
+      <p>Coffrets prêts à offrir avec papier de soie, ruban et carte manuscrite.</p>
+    </div>
+    <div class="gifts">
+      <div class="gift big">
+        <div><p class="eyebrow">Édition Noël · 20 pièces</p><h3>Le coffret Trio Couture</h3>
+        <p style="opacity:.8;margin-top:.6rem;max-width:40ch">Trois mini bougies de 80 g, une par palette. Le cadeau qui part en premier chaque année.</p></div>
+        <div class="countdown" id="countdown" aria-label="Temps restant avant la date limite de commande de Noël"></div>
+        <button class="btn" data-add="trio">Ajouter · 32 €</button>
+      </div>
+      <div class="gift">
+        <div><p class="eyebrow">Carte cadeau</p><h3>Laissez-les choisir</h3>
+        <p style="color:var(--muted);margin-top:.6rem">Bon valable 12 mois sur toute la boutique et le studio sur-mesure.</p></div>
+        <div class="opts" id="giftOpts"></div>
+        <button class="btn ghost" id="giftAdd">Ajouter la carte cadeau</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="atelier" style="padding-top:0">
+  <div class="wrap">
+    <div class="story">
+      <blockquote>« J'ai commencé avec une casserole et trois pots, aujourd'hui chaque bougie part avec un petit mot écrit à la main. »
+        <footer>L'ATELIER · CIRELLE</footer></blockquote>
+      <div>
+        <p>Cirelle est née sur Vinted, où nos premières bougies colorées sont parties en quelques heures. L'atelier grandit, la méthode reste la même : de petites séries, des matières propres et une attention à chaque détail.</p>
+        <p>Nous utilisons une cire de soja sans OGM, des parfums conformes à la réglementation européenne et des mèches en coton sans plomb.</p>
+        <a class="btn ghost" href="#faq">Nos engagements</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pour" id="coulee" aria-label="Fabrication d'une bougie, étape par étape">
+  <div class="pour-track" id="pourTrack">
+    <div class="pour-sticky">
+      <div class="wrap pour-grid">
+        <div class="pour-copy">
+          <p class="eyebrow">Dans l'atelier · faites défiler</p>
+          <h2>De la cire à la <em>flamme</em></h2>
+          <ol class="pour-steps" id="pourSteps">
+            <li class="on"><span class="n">ÉTAPE 1</span><h3>La palette</h3><p>Cire fondue à 80 °C, teinte dosée au gramme près pour retrouver le ton exact de la collection.</p></li>
+            <li><span class="n">ÉTAPE 2</span><h3>La coulée</h3><p>Parfum ajouté à 65 °C, puis coulée lente en deux temps pour une surface parfaitement lisse.</p></li>
+            <li><span class="n">ÉTAPE 3</span><h3>La cure</h3><p>10 jours de repos pour que le parfum se lie à la cire et diffuse pleinement.</p></li>
+            <li><span class="n">ÉTAPE 4</span><h3>La première flamme</h3><p>Étiquette, papier de soie, ruban et carte écrite à la main avant l'envoi.</p></li>
+          </ol>
+          <div class="pour-pal" id="pourPal" role="group" aria-label="Couleur de la cire"></div>
+        </div>
+        <div class="pour-stage">
+          <svg id="pourSvg" viewBox="0 0 300 400" role="img" aria-label="Animation : la cire est teintée, coulée dans le pot, repose puis la bougie s'allume">
+            <defs>
+              <clipPath id="jarClip"><rect x="80" y="200" width="140" height="170" rx="16"/></clipPath>
+              <clipPath id="pitchClip"><rect x="14" y="-6" width="74" height="72" rx="10"/></clipPath>
+              <radialGradient id="pf" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#FFC861"/><stop offset="1" stop-color="#F07B3F"/></radialGradient>
+              <radialGradient id="ph"><stop offset="0" stop-color="#FFD98A" stop-opacity=".6"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+              <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+            </defs>
+            <ellipse cx="150" cy="378" rx="96" ry="8" class="pour-shadow"/>
+            <circle id="pGlow" cx="150" cy="150" r="70" fill="url(#ph)" opacity="0"/>
+            <g id="drops"><circle r="4"/><circle r="3.4"/><circle r="4.4"/></g>
+            <rect id="stream" x="152" y="128" width="6" height="0" rx="3"/>
+            <g id="pitcher" transform="translate(160 120)">
+              <rect x="14" y="-6" width="74" height="72" rx="10" class="pitch-body"/>
+              <g clip-path="url(#pitchClip)"><rect id="pitchWax" x="14" y="14" width="74" height="60"/></g>
+              <path d="M14 -2 L0 0 L14 10 Z" class="pitch-body"/>
+              <path d="M88 8 q22 4 18 26 q-3 16 -18 18" fill="none" class="pitch-handle"/>
+            </g>
+            <rect x="80" y="200" width="140" height="170" rx="16" id="jarBg"/>
+            <g clip-path="url(#jarClip)">
+              <rect id="jarWax" x="80" y="370" width="140" height="170"/>
+              <ellipse id="waxTop" cx="150" cy="370" rx="70" ry="6"/>
+              <rect id="shimmer" x="40" y="200" width="40" height="170" fill="#fff" opacity="0" transform="skewX(-20)"/>
+              <g id="label" opacity="0"><rect x="106" y="236" width="88" height="34" rx="3" fill="#fff" opacity=".94"/><text x="150" y="258" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="15" fill="#1F1A1D">Cirelle</text></g>
+              <rect id="band" x="80" y="300" width="140" height="0"/>
+              <rect x="80" y="200" width="140" height="170" fill="url(#gl)"/>
+            </g>
+            <rect x="80" y="200" width="140" height="170" rx="16" fill="none" stroke="#000" stroke-opacity=".08"/>
+            <line id="wick" x1="150" x2="150" y1="370" y2="370" stroke="#2b2320" stroke-width="2.4" stroke-linecap="round"/>
+            <path id="pFlame" d="M0 0 C -12 -14, -6 -32, 0 -44 C 6 -32, 12 -14, 0 0 Z" fill="url(#pf)"/>
+            <text id="days" x="150" y="36" text-anchor="middle" class="pour-days"></text>
+          </svg>
+          <p class="pour-temp"><span id="pourTemp">80 °C · fonte</span></p>
+          <div class="pour-bar" aria-hidden="true"><i id="pourBar"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Ils l'ont <em>allumée</em></h2><p>Avis issus de notre boutique Vinted.</p></div>
+    <span class="placeholder-note">EXEMPLES À REMPLACER par vos vrais avis Vinted (capture ou copier-coller)</span>
+    <div class="reviews">
+      <div class="review"><span class="stars">★★★★★</span><p>Collez ici un avis client réel, par exemple sur l'emballage ou le parfum.</p><small>Prénom · via Vinted</small></div>
+      <div class="review"><span class="stars">★★★★★</span><p>Un deuxième avis réel, idéalement sur la rapidité d'envoi.</p><small>Prénom · via Vinted</small></div>
+      <div class="review"><span class="stars">★★★★★</span><p>Un troisième avis réel, idéalement sur une bougie sur-mesure.</p><small>Prénom · via Vinted</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Questions <em>fréquentes</em></h2></div>
+    <div class="faq">
+      <details open><summary>Combien de temps dure une bougie ?</summary><p>Environ 18 h pour la mini (80 g), 40 h pour la Signature (200 g) et 65 h pour la Grande (350 g), en respectant des sessions de 1 à 3 h.</p></details>
+      <details><summary>Comment bien allumer ma bougie la première fois ?</summary><p>Laissez-la brûler jusqu'à ce que toute la surface soit liquide (environ 2 h). Cela évite l'effet tunnel. Recoupez la mèche à 5 mm avant chaque allumage.</p></details>
+      <details><summary>Quels sont les délais de livraison ?</summary><p>Les bougies en stock partent sous 48 h ouvrées en point relais ou Colissimo (2 à 4 jours). Les créations sur-mesure demandent 5 à 7 jours de fabrication.</p></details>
+      <details><summary>Puis-je retourner un article ?</summary><p>Vous disposez de 14 jours après réception pour exercer votre droit de rétractation sur les articles non personnalisés et non utilisés. Les créations sur-mesure ne sont ni reprises ni échangées.</p></details>
+      <details><summary>Vos bougies sont-elles liées à des marques de luxe ?</summary><p>Non. Nos palettes sont des créations originales inspirées de l'univers de la mode. Cirelle n'est affiliée à aucune maison de couture et n'utilise ni leurs noms ni leurs logos.</p></details>
+      <details><summary>Faites-vous des commandes pour événements ?</summary><p>Oui : mariages, baptêmes, EVJF, cadeaux d'entreprise, à partir de 10 pièces. Écrivez-nous avec la date et vos couleurs, nous répondons sous 24 h avec un devis.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap">
+    <div><p class="eyebrow" style="color:inherit;opacity:.75">Le cercle Cirelle</p><h2>-10 % sur votre première commande</h2></div>
+    <form id="newsForm">
+      <input type="email" id="newsEmail" required placeholder="Votre adresse e-mail" aria-label="Adresse e-mail">
+      <button class="btn" type="submit">Je m'inscris</button>
+      <p style="flex-basis:100%;font-size:.82rem;opacity:.8">Nouvelles palettes en avant-première, une lettre par mois maximum.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><a href="#top" class="logo">Cir<i>elle</i></a><p style="color:var(--muted);margin-top:.8rem;max-width:32ch">Bougies parfumées coulées à la main, en petites séries.</p></div>
+      <div><h4>Boutique</h4><ul><li><a href="#boutique">Toutes les bougies</a></li><li><a href="#studio">Sur-mesure</a></li><li><a href="#coffrets">Coffrets</a></li></ul></div>
+      <div><h4>Aide</h4><ul><li><a href="#faq">Livraison & retours</a></li><li><a href="#faq">Entretien</a></li><li><a href="#faq">Événements</a></li></ul></div>
+      <div><h4>Suivre</h4><ul><li><a href="https://www.instagram.com/" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/" rel="noopener">TikTok</a></li><li><a href="https://www.vinted.fr/" rel="noopener">Notre boutique Vinted</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>⚠ Ne jamais laisser une bougie allumée sans surveillance. Tenir hors de portée des enfants et des animaux. Peut produire une réaction allergique : voir l'étiquette de sécurité (CLP) apposée sous chaque pot.</p>
+      <p>Cirelle n'est affiliée à aucune maison de mode. Les noms de palettes et visuels sont des créations originales. · Mentions légales · CGV · Politique de confidentialité</p>
+      <p>© 2026 Cirelle · Micro-entreprise · SIRET à compléter</p>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
+  <div class="hd"><h3>Votre panier</h3><button class="icon-btn" id="closeCart" aria-label="Fermer le panier">✕</button></div>
+  <div class="ship-prog" id="shipProg"></div>
+  <div class="lines" id="lines"></div>
+  <div id="upsell"></div>
+  <div class="ft" id="cartFt"></div>
+</aside>
+<div class="modal" id="modal" hidden><div class="scrim on" id="modalScrim" style="z-index:0"></div><div class="box" style="position:relative;z-index:1" id="modalBox"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ====== CONFIGURATION BOUTIQUE (à modifier) ======
+   Pour encaisser : créez un "Payment Link" Stripe (ou un bouton SumUp / PayPal) par produit,
+   collez son URL dans le champ pay ci-dessous, ou mettez CHECKOUT_URL vers votre boutique Shopify. */
+const CONFIG = {
+  freeShipping: 49, shipping: 4.90,
+  CHECKOUT_URL: "",             // ex. "https://buy.stripe.com/xxxx" ou lien de commande Shopify
+  contactEmail: "contact@cirelle.fr", // à remplacer
+  christmasDeadline: "2026-12-18T23:59:00"
+};
+
+const PALETTES = {
+  rose:    {name:"Rose Boudoir",      wax:"#F2C4D3", band:"#1F1A1D", jar:"#FFF6F8", accent:"#1F1A1D", pattern:"stripes",
+            desc:"Rose poudré et noir laqué, l'élégance d'un boudoir parisien.", scent:"Fleur de cerisier, vanille, ambre"},
+  perle:   {name:"Perle d'Ivoire",  wax:"#E4E1DC", band:"#8F8C88", jar:"#F8F7F5", accent:"#B9B5AF", pattern:"pearls",
+            desc:"Gris perle et ivoire, la douceur d'un atelier de haute couture.", scent:"Iris, musc blanc, poudre de riz"},
+  caramel: {name:"Caramel Sellier", wax:"#D8A274", band:"#5B3A24", jar:"#FBF3EA", accent:"#B08A4E", pattern:"stitch",
+            desc:"Caramel et cuir patiné, avec une couture sellier dorée.", scent:"Cuir doux, fève tonka, santal"},
+  custom:  {name:"Vos couleurs",    wax:"#E8C9D6", band:"#2A2226", jar:"#F7F2EE", accent:"#B08A4E", pattern:"plain", desc:"", scent:""}
+};
+const SIZES = {mini:{label:"Mini 80 g",burn:"18 h",price:14,h:.78}, sig:{label:"Signature 200 g",burn:"40 h",price:26,h:1}, grand:{label:"Grande 350 g",burn:"65 h",price:36,h:1.18}};
+const SCENTS = ["Fleur de cerisier & vanille","Iris & musc blanc","Cuir doux & tonka","Figue & bois de cèdre","Coton frais","Sans parfum"];
+
+const PRODUCTS = [
+  {id:"satin-nuit",   name:"Velours Nuit",       pal:"rose",    sizes:["sig","grand"], badge:"Best-seller", notes:"Fleur de cerisier, vanille, ambre"},
+  {id:"ruban-poudre", name:"Ruban Poudré",     pal:"rose",    sizes:["mini","sig"],  notes:"Rose, litchi, musc"},
+  {id:"perle-ivoire", name:"Perle d'Ivoire",   pal:"perle",   sizes:["sig","grand"], badge:"Nouveau", notes:"Iris, musc blanc, poudre de riz"},
+  {id:"gris-atelier", name:"Gris Atelier",     pal:"perle",   sizes:["sig","grand"], notes:"Bois de cachemire, lin, bergamote"},
+  {id:"caramel",      name:"Caramel Sellier",  pal:"caramel", sizes:["sig","grand"], badge:"Coup de cœur", notes:"Cuir doux, fève tonka, santal"},
+  {id:"selle-doree",  name:"Selle Dorée",      pal:"caramel", sizes:["mini","sig"],  notes:"Caramel beurre salé, vanille bourbon"},
+  {id:"trio",         name:"Coffret Trio Couture", pal:"trio", fixed:32, badge:"Édition Noël", notes:"3 minis 80 g, une par palette", meta:["3 × 18 h","Coffret cadeau"]},
+  {id:"fondants",     name:"Fondants parfumés",    pal:"rose", fixed:9,  kind:"melt", notes:"6 fondants pour brûle-parfum, parfum au choix à la commande", meta:["≈ 50 h","Lot de 6"]}
+];
+
+/* ====== Dessin des bougies (SVG) ====== */
+let uid = 0;
+function candleSVG(p, opts={}){
+  const id = "c"+(uid++);
+  const h = opts.h || 1, flameCls = opts.flameCls || "";
+  const jarH = 150*h, top = 230-jarH, waxTop = top+16;
+  let pattern = "";
+  if (p.pattern==="stripes") pattern = `<rect x="34" y="${top+jarH*.52}" width="132" height="14" fill="${p.band}"/><rect x="34" y="${top+jarH*.52+20}" width="132" height="4" fill="${p.band}"/>`;
+  if (p.pattern==="pearls") { for(let i=0;i<9;i++) pattern += `<circle cx="${46+i*13.5}" cy="${top+jarH*.58}" r="4.6" fill="#fff" stroke="${p.band}" stroke-width="1"/>`; pattern = `<rect x="34" y="${top+jarH*.5}" width="132" height="22" fill="${p.accent}" opacity=".35"/>`+pattern; }
+  if (p.pattern==="stitch") pattern = `<rect x="34" y="${top+jarH*.5}" width="132" height="24" fill="${p.band}"/><line x1="38" x2="162" y1="${top+jarH*.5+5}" y2="${top+jarH*.5+5}" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="38" x2="162" y1="${top+jarH*.5+19}" y2="${top+jarH*.5+19}" stroke="${p.accent}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  if (p.pattern==="plain") pattern = `<rect x="34" y="${top+jarH*.52}" width="132" height="16" fill="${p.band}"/>`;
+  const label = opts.label ? `<rect x="62" y="${top+jarH*.22}" width="76" height="30" rx="3" fill="#fff" opacity=".92"/><text x="100" y="${top+jarH*.22+19}" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="${opts.label.length>14?8:10}" fill="#1F1A1D">${escapeHTML(opts.label)}</text>` : `<text x="100" y="${top+jarH*.32}" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="13" fill="${p.band}" opacity=".85">Cirelle</text>`;
+  return `<svg viewBox="0 0 200 250" role="img" aria-label="Bougie ${escapeHTML(p.name)}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+      <radialGradient id="${id}f" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#FFC861"/><stop offset="1" stop-color="#F07B3F"/></radialGradient>
+      <radialGradient id="${id}h"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+      <clipPath id="${id}c"><rect x="34" y="${top}" width="132" height="${jarH}" rx="14"/></clipPath>
+    </defs>
+    <circle class="glow" cx="100" cy="${top-24}" r="44" fill="url(#${id}h)"/>
+    <g clip-path="url(#${id}c)">
+      <rect x="34" y="${top}" width="132" height="${jarH}" fill="${p.jar}"/>
+      <rect x="34" y="${waxTop}" width="132" height="${jarH}" fill="${p.wax}"/>
+      <ellipse cx="100" cy="${waxTop}" rx="66" ry="6" fill="${p.wax}" style="filter:brightness(1.06)"/>
+      ${pattern}
+      ${label}
+      <rect x="34" y="${top}" width="132" height="${jarH}" fill="url(#${id}g)"/>
+    </g>
+    <rect x="34" y="${top}" width="132" height="${jarH}" rx="14" fill="none" stroke="#000" stroke-opacity=".08"/>
+    <line x1="100" y1="${waxTop}" x2="100" y2="${waxTop-14}" stroke="#2b2320" stroke-width="2.2" stroke-linecap="round"/>
+    <path class="flame ${flameCls}" d="M100 ${waxTop-12} C 88 ${waxTop-26}, 94 ${waxTop-44}, 100 ${waxTop-56} C 106 ${waxTop-44}, 112 ${waxTop-26}, 100 ${waxTop-12} Z" fill="url(#${id}f)"/>
+  </svg>`;
+}
+function trioSVG(){
+  return `<div style="display:flex;align-items:flex-end;gap:2%;height:100%;width:100%;justify-content:center">
+    <div style="width:30%">${candleSVG(PALETTES.rose,{h:.78})}</div>
+    <div style="width:30%">${candleSVG(PALETTES.perle,{h:.78,flameCls:"b"})}</div>
+    <div style="width:30%">${candleSVG(PALETTES.caramel,{h:.78,flameCls:"c"})}</div></div>`;
+}
+function meltSVG(){
+  const cols=["#F2C4D3","#E4E1DC","#D8A274","#F2C4D3","#E4E1DC","#D8A274"];
+  return `<svg viewBox="0 0 200 160" role="img" aria-label="Fondants parfumés"><rect x="20" y="40" width="160" height="90" rx="10" fill="#fff" stroke="#000" stroke-opacity=".1"/>${cols.map((c,i)=>`<path d="M${38+(i%3)*48} ${56+Math.floor(i/3)*38} h28 l3 26 h-34z" fill="${c}"/><path d="M${44+(i%3)*48} ${62+Math.floor(i/3)*38} l8 5 l8 -5" stroke="#fff" fill="none" stroke-width="2"/>`).join("")}</svg>`;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const euro = n => n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+
+/* ====== Hero, ticker, palettes ====== */
+document.getElementById("heroA").innerHTML = candleSVG(PALETTES.rose,{h:.95});
+document.getElementById("heroB").innerHTML = candleSVG(PALETTES.perle,{h:1.15,flameCls:"b"});
+document.getElementById("heroC").innerHTML = candleSVG(PALETTES.caramel,{h:.85,flameCls:"c"});
+const tick = ["Cire de soja végétale","Coulée à la main","Mèches coton sans plomb","Séries limitées","Emballage cadeau offert","Livraison en point relais"];
+document.getElementById("ticker").innerHTML = [...tick,...tick].map(t=>`<span>${t}</span>`).join("");
+
+document.getElementById("palGrid").innerHTML = ["rose","perle","caramel"].map(k=>{
+  const p=PALETTES[k];
+  return `<button class="pal" data-pal="${k}" aria-label="Voir la palette ${p.name}">
+    <div class="bgpat" style="background:radial-gradient(circle at 30% 30%, ${p.wax}, transparent 70%)"></div>
+    <div><div class="sw"><i style="background:${p.wax}"></i><i style="background:${p.band}"></i><i style="background:${p.jar}"></i></div>
+    <h3>${p.name}</h3><p>${p.desc}</p></div>
+    <span class="more">${p.scent} →</span></button>`;
+}).join("");
+document.querySelectorAll(".pal").forEach(b=>b.addEventListener("click",()=>{setFilter(b.dataset.pal);document.getElementById("boutique").scrollIntoView({behavior:"smooth"})}));
+
+/* ====== Boutique ====== */
+let filter = "all";
+const chosenSize = {};
+const FILTERS = [["all","Tout"],["rose","Rose Boudoir"],["perle","Perle d'Ivoire"],["caramel","Caramel Sellier"],["gift","Coffrets & fondants"]];
+function setFilter(f){filter=f;renderFilters();renderGrid()}
+function renderFilters(){
+  document.getElementById("filters").innerHTML = FILTERS.map(([k,l])=>`<button class="chip" aria-pressed="${filter===k}" data-f="${k}">${l}</button>`).join("");
+  document.querySelectorAll("#filters .chip").forEach(c=>c.onclick=()=>setFilter(c.dataset.f));
+}
+function priceOf(p){return p.fixed ?? SIZES[chosenSize[p.id]||p.sizes[p.sizes.length>1?0:0]].price}
+function renderGrid(){
+  const list = PRODUCTS.filter(p=> filter==="all" || (filter==="gift" ? (p.fixed) : (!p.fixed && p.pal===filter)));
+  document.getElementById("grid").innerHTML = list.map((p,i)=>{
+    const sz = chosenSize[p.id] || (p.sizes ? p.sizes[0] : null);
+    const pal = PALETTES[p.pal] || PALETTES.rose;
+    const pic = p.id==="trio" ? trioSVG() : p.kind==="melt" ? meltSVG() : candleSVG({...pal,name:p.name},{h:SIZES[sz].h, flameCls:["","b","c"][i%3]});
+    const meta = p.meta || [SIZES[sz].burn+" de combustion", pal.name];
+    return `<article class="card" style="animation-delay:${i*60}ms">
+      <div class="pic" style="background:radial-gradient(80% 70% at 50% 85%, color-mix(in srgb, ${pal.wax} 45%, transparent), transparent 70%)">${p.badge?`<span class="badge">${p.badge}</span>`:""}${pic}</div>
+      <div class="body">
+        <div class="row"><h3>${p.name}</h3><span class="price">${euro(priceOf(p))}</span></div>
+        <p class="notes">${p.notes}</p>
+        <div class="meta">${meta.map(m=>`<span>${m}</span>`).join("·")}</div>
+        <div class="actions">
+          ${p.sizes?`<div class="size-sel" role="group" aria-label="Taille">${p.sizes.map(s=>`<button data-p="${p.id}" data-s="${s}" aria-pressed="${s===sz}">${SIZES[s].label.replace(/^\S+ /,"")}</button>`).join("")}</div>`:""}
+          <button class="btn" data-add="${p.id}">Ajouter</button>
+        </div>
+      </div></article>`;
+  }).join("");
+  document.querySelectorAll(".size-sel button").forEach(b=>b.onclick=()=>{chosenSize[b.dataset.p]=b.dataset.s;renderGrid()});
+}
+document.addEventListener("click",e=>{
+  const b = e.target.closest("[data-add]"); if(!b) return;
+  const p = PRODUCTS.find(x=>x.id===b.dataset.add);
+  const sz = p.sizes ? (chosenSize[p.id]||p.sizes[0]) : null;
+  addToCart({key:p.id+(sz?"-"+sz:""), name:p.name, variant: sz?SIZES[sz].label:(p.meta?p.meta[1]:""), price:priceOf(p), pal:p.pal, kind:p.id==="trio"?"trio":p.kind||"candle", h:sz?SIZES[sz].h:.8});
+});
+
+/* ====== Studio sur-mesure ====== */
+const S = {pal:"rose", size:"sig", fin:"none"};
+const FIN = {none:{label:"Couvercle bois",price:0}, gold:{label:"Couvercle doré",price:3}, box:{label:"Coffret + ruban",price:5}};
+const PERSO = 8;
+function opt(group,key,label,dot,cur){return `<button type="button" class="opt" data-g="${group}" data-k="${key}" aria-pressed="${cur===key}">${dot?`<span class="dot" style="background:${dot}"></span>`:""}${label}</button>`}
+function renderStudio(){
+  document.getElementById("sPal").innerHTML = Object.entries(PALETTES).map(([k,p])=>opt("pal",k,p.name,k==="custom"?"conic-gradient(#F2C4D3,#D8A274,#8F8C88,#F2C4D3)":p.wax,S.pal)).join("");
+  document.getElementById("sSize").innerHTML = Object.entries(SIZES).map(([k,s])=>opt("size",k,`${s.label} · ${euro(s.price+PERSO)}`,null,S.size)).join("");
+  document.getElementById("sFin").innerHTML = Object.entries(FIN).map(([k,f])=>opt("fin",k,f.label+(f.price?` +${f.price} €`:""),null,S.fin)).join("");
+  document.getElementById("customColors").hidden = S.pal!=="custom";
+  document.querySelectorAll("#studioForm .opt").forEach(b=>b.onclick=()=>{S[b.dataset.g]=b.dataset.k;renderStudio()});
+  drawStudio();
+}
+function studioPalette(){
+  if(S.pal!=="custom") return PALETTES[S.pal];
+  return {...PALETTES.custom, wax:cWax.value, band:cBand.value, jar:cJar.value};
+}
+function studioPrice(){return SIZES[S.size].price + PERSO + FIN[S.fin].price}
+function drawStudio(){
+  const msg = document.getElementById("sMsg").value.trim();
+  document.getElementById("studioSvg").innerHTML = candleSVG(studioPalette(),{h:SIZES[S.size].h,label:msg||null});
+  document.getElementById("studioLabel").textContent = `${studioPalette().name} · ${SIZES[S.size].label} · ${document.getElementById("sScent").value}`;
+  document.getElementById("sTotal").textContent = euro(studioPrice());
+}
+document.getElementById("sScent").innerHTML = SCENTS.map(s=>`<option>${s}</option>`).join("");
+["sMsg","sScent","cWax","cBand","cJar"].forEach(id=>document.getElementById(id).addEventListener("input",drawStudio));
+document.getElementById("studioForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const pal = studioPalette(); const msg = document.getElementById("sMsg").value.trim();
+  addToCart({key:"sur-"+Date.now(), name:"Sur-mesure · "+pal.name, variant:`${SIZES[S.size].label} · ${document.getElementById("sScent").value}${msg?` · « ${msg} »`:""} · ${FIN[S.fin].label}`, price:studioPrice(), palette:pal, kind:"custom", h:SIZES[S.size].h});
+});
+
+/* ====== Cartes cadeaux + compte à rebours ====== */
+let giftVal = 50;
+function renderGift(){document.getElementById("giftOpts").innerHTML=[30,50,80].map(v=>`<button type="button" class="opt" data-v="${v}" aria-pressed="${v===giftVal}">${v} €</button>`).join("");
+  document.querySelectorAll("#giftOpts .opt").forEach(b=>b.onclick=()=>{giftVal=+b.dataset.v;renderGift()})}
+document.getElementById("giftAdd").onclick=()=>addToCart({key:"gift-"+giftVal,name:"Carte cadeau",variant:giftVal+" €",price:giftVal,kind:"gift"});
+function countdown(){
+  const ms = new Date(CONFIG.christmasDeadline) - new Date(); const el=document.getElementById("countdown");
+  if(ms<=0){el.innerHTML=`<div><b>—</b><span>Date limite passée</span></div>`;return}
+  const d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4);
+  el.innerHTML=[[d,"jours"],[h,"heures"],[m,"min"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+}
+countdown(); setInterval(countdown,30000);
+
+/* ====== Panier ====== */
+let cart = [];
+try{ cart = JSON.parse(localStorage.getItem("cirelle-cart")||"[]") }catch(e){ cart=[] }
+const save = ()=>{ try{localStorage.setItem("cirelle-cart",JSON.stringify(cart))}catch(e){} };
+function thumb(l){
+  if(l.kind==="trio") return trioSVG();
+  if(l.kind==="melt") return meltSVG();
+  if(l.kind==="gift") return `<span style="font-family:var(--display);font-size:1.3rem">${l.variant}</span>`;
+  return candleSVG(l.palette || PALETTES[l.pal] || PALETTES.rose,{h:l.h||1});
+}
+function addToCart(item){
+  const ex = cart.find(c=>c.key===item.key);
+  ex ? ex.qty++ : cart.push({...item,qty:1});
+  save(); renderCart();
+  const cb=document.getElementById("cartBtn"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
+  toast(`${item.name} ajouté au panier`);
+}
+function totals(){
+  const sub = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const ship = sub===0||sub>=CONFIG.freeShipping ? 0 : CONFIG.shipping;
+  return {sub, ship, total:sub+ship, n:cart.reduce((s,c)=>s+c.qty,0)};
+}
+function renderCart(){
+  const t = totals();
+  document.getElementById("cartCount").textContent = t.n;
+  const left = CONFIG.freeShipping - t.sub;
+  document.getElementById("shipProg").innerHTML = t.sub===0 ? "Livraison offerte dès 49 €" :
+    (left>0 ? `Plus que <b>${euro(left)}</b> pour la livraison offerte` : `<b>Livraison offerte</b> sur cette commande ✓`) +
+    `<div class="bar"><i style="width:${Math.min(100,t.sub/CONFIG.freeShipping*100)}%"></i></div>`;
+  document.getElementById("lines").innerHTML = cart.length ? cart.map((c,i)=>`
+    <div class="line"><div class="th">${thumb(c)}</div>
+      <div><h4>${escapeHTML(c.name)}</h4><small>${escapeHTML(c.variant||"")}</small>
+        <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Retirer un">−</button><span>${c.qty}</span><button data-q="${i}" data-d="1" aria-label="Ajouter un">+</button></div></div>
+      <div><div class="lp">${euro(c.price*c.qty)}</div><button class="rm" data-rm="${i}">Retirer</button></div></div>`).join("")
+    : `<div class="empty"><p style="font-family:var(--display);font-size:1.4rem;color:var(--ink)">Votre panier est vide</p><p>Commencez par une Signature 200 g, notre format le plus offert.</p><a class="btn" href="#boutique" data-close>Voir la boutique</a></div>`;
+  const hasMelt = cart.some(c=>c.kind==="melt");
+  document.getElementById("upsell").innerHTML = cart.length && !hasMelt ? `<div class="upsell"><span>Ajoutez des <b>fondants assortis</b> pour 9 €</span><button class="btn ghost" style="padding:.45rem .9rem" data-add="fondants">Ajouter</button></div>` : "";
+  document.getElementById("cartFt").innerHTML = cart.length ? `
+    <div class="r"><span>Sous-total</span><span>${euro(t.sub)}</span></div>
+    <div class="r"><span>Livraison</span><span>${t.ship?euro(t.ship):"Offerte"}</span></div>
+    <div class="r t"><span>Total</span><span>${euro(t.total)}</span></div>
+    <button class="btn accent" id="checkout">Passer commande</button>` : "";
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const c=cart[b.dataset.q];c.qty+=+b.dataset.d;if(c.qty<=0)cart.splice(b.dataset.q,1);save();renderCart()});
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{cart.splice(b.dataset.rm,1);save();renderCart()});
+  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeCart);
+  const co=document.getElementById("checkout"); if(co) co.onclick=checkout;
+}
+const drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim");
+function openCart(){drawer.classList.add("on");scrim.classList.add("on");drawer.setAttribute("aria-hidden","false")}
+function closeCart(){drawer.classList.remove("on");scrim.classList.remove("on");drawer.setAttribute("aria-hidden","true")}
+document.getElementById("cartBtn").onclick=openCart;
+document.getElementById("closeCart").onclick=closeCart;
+scrim.onclick=closeCart;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeModal()}});
+
+function checkout(){
+  const t=totals();
+  const recap = cart.map(c=>`• ${c.qty} × ${c.name}${c.variant?` (${c.variant})`:""} — ${euro(c.price*c.qty)}`).join("\n")+`\nLivraison : ${t.ship?euro(t.ship):"offerte"}\nTOTAL : ${euro(t.total)}`;
+  const box=document.getElementById("modalBox");
+  box.innerHTML = `<p class="eyebrow">Récapitulatif</p><h3>Finaliser ma commande</h3><pre id="recap">${escapeHTML(recap)}</pre>
+    ${CONFIG.CHECKOUT_URL ? `<a class="btn accent" href="${CONFIG.CHECKOUT_URL}" rel="noopener">Payer en ligne de façon sécurisée</a>` :
+      `<p style="color:var(--muted);font-size:.92rem">Copiez ce récapitulatif et envoyez-le à <b style="user-select:all">${CONFIG.contactEmail}</b> ou en message privé sur Instagram : vous recevrez un lien de paiement sécurisé sous 2 h.</p>`}
+    <div class="btns"><button class="btn" id="copyRecap">Copier le récapitulatif</button><button class="btn ghost" id="closeModal">Fermer</button></div>`;
+  document.getElementById("modal").hidden=false;
+  document.getElementById("closeModal").onclick=closeModal;
+  document.getElementById("copyRecap").onclick=()=>{
+    navigator.clipboard?.writeText(recap).then(()=>toast("Récapitulatif copié")).catch(()=>{selectText("recap");toast("Sélectionné : faites Copier")}) ?? (selectText("recap"),toast("Sélectionné : faites Copier"));
+  };
+}
+function selectText(id){const r=document.createRange();r.selectNodeContents(document.getElementById(id));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+function closeModal(){document.getElementById("modal").hidden=true}
+document.getElementById("modalScrim").onclick=closeModal;
+
+/* ====== Divers ====== */
+let tt; function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
+document.getElementById("newsForm").addEventListener("submit",e=>{e.preventDefault();toast("Bienvenue dans le cercle Cirelle. Votre code : CIRELLE10");e.target.reset()});
+const nav=document.getElementById("nav"), mb=document.getElementById("menuBtn");
+mb.onclick=()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");mb.setAttribute("aria-expanded","false")}));
+
+renderFilters(); renderGrid(); renderStudio(); renderGift(); renderCart();
+
+/* ===================== MOTION DESIGN ===================== */
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINE = matchMedia("(pointer: fine)").matches;
+const clamp = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp = (a,b,t)=>a+(b-a)*t;
+function hex2rgb(h){h=h.replace("#","");return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
+function mix(a,b,t){const A=hex2rgb(a),B=hex2rgb(b);return "rgb("+A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")+")"}
+
+/* 1. Braises flottantes dans le décor du héros */
+(function embers(){
+  const c=document.getElementById("embers"); if(!c||RM) return;
+  const ctx=c.getContext("2d"); let W,H,parts=[],run=true;
+  function size(){const r=c.getBoundingClientRect();W=c.width=r.width*devicePixelRatio;H=c.height=r.height*devicePixelRatio}
+  size(); addEventListener("resize",size);
+  for(let i=0;i<34;i++) parts.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.0016+.0006,w:Math.random()*6.28,a:Math.random()*.5+.2});
+  new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run)requestAnimationFrame(tick)}).observe(c);
+  function tick(t){
+    if(!run) return;
+    ctx.clearRect(0,0,W,H);
+    for(const p of parts){
+      p.y-=p.s; p.w+=.02; if(p.y<-.05){p.y=1.05;p.x=Math.random()}
+      const x=(p.x+Math.sin(p.w)*.015)*W, y=p.y*H, fade=Math.sin(Math.PI*clamp(p.y));
+      const g=ctx.createRadialGradient(x,y,0,x,y,p.r*4*devicePixelRatio);
+      g.addColorStop(0,`rgba(255,200,120,${p.a*fade})`); g.addColorStop(1,"rgba(255,170,90,0)");
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,p.r*4*devicePixelRatio,0,6.28); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+
+/* 2. Souffler une flamme (clic) : fumée puis la flamme se rallume */
+document.querySelectorAll("#stage .c1, #stage .c2, #stage .c3").forEach(el=>{
+  el.addEventListener("click",()=>{
+    const fl=el.querySelector(".flame"), gl=el.querySelector(".glow"); if(!fl||fl.classList.contains("out")) return;
+    const fr=fl.getBoundingClientRect();
+    fl.classList.add("out"); gl&&gl.classList.add("out");
+    document.getElementById("blowHint").textContent="Elle se rallume…";
+    if(!RM){
+      const st=document.getElementById("stage").getBoundingClientRect();
+      for(let i=0;i<5;i++){
+        const s=document.createElement("span"); s.className="smoke";
+        s.style.left=(fr.left-st.left+fr.width/2-7)+"px"; s.style.top=(fr.bottom-st.top-14)+"px";
+        document.getElementById("stage").appendChild(s);
+        const dx=(Math.random()-.5)*50;
+        s.animate([{transform:"translate(0,0) scale(.6)",opacity:.55},{transform:`translate(${dx}px,-110px) scale(${2.4+Math.random()})`,opacity:0}],{duration:1400+i*180,delay:i*90,easing:"cubic-bezier(.2,.6,.3,1)"}).onfinish=()=>s.remove();
+      }
+    }
+    setTimeout(()=>{fl.classList.remove("out");gl&&gl.classList.remove("out");document.getElementById("blowHint").textContent="Cliquez sur une flamme pour la souffler"},1900);
+  });
+});
+
+/* 3. Halo de bougie qui suit le curseur */
+if(FINE && !RM){
+  const g=document.createElement("div"); g.className="cursor-glow"; document.body.appendChild(g);
+  let tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty;
+  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;g.classList.add("on")},{passive:true});
+  document.addEventListener("pointerleave",()=>g.classList.remove("on"));
+  (function loop(){x+=(tx-x)*.12;y+=(ty-y)*.12;g.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)})();
+}
+
+/* 4. Cartes en 3D + boutons magnétiques */
+if(FINE && !RM){
+  document.getElementById("grid").addEventListener("pointermove",e=>{
+    const card=e.target.closest(".card"); if(!card) return;
+    const r=card.getBoundingClientRect(), px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+    card.classList.add("tilt"); card.style.setProperty("--ry",(px*10)+"deg"); card.style.setProperty("--rx",(-py*8)+"deg");
+  });
+  document.getElementById("grid").addEventListener("pointerout",e=>{
+    const card=e.target.closest(".card"); if(card && !card.contains(e.relatedTarget)){card.classList.remove("tilt");card.style.removeProperty("--rx");card.style.removeProperty("--ry")}
+  });
+  document.querySelectorAll(".magnetic").forEach(b=>{
+    b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    b.addEventListener("pointerleave",()=>b.style.transform="");
+  });
+}
+
+/* 5. Apparitions au défilement (le contenu reste visible : seul le mouvement est différé) */
+if(!RM && "IntersectionObserver" in window){
+  const els=[...document.querySelectorAll(".sec-head, .pal, .gift, .review, .faq details, .story > *, .news .wrap > *, footer.site .cols > *")];
+  const io=new IntersectionObserver(entries=>entries.forEach(en=>{
+    if(!en.isIntersecting) return; const el=en.target; io.unobserve(el);
+    el.classList.add("reveal"); requestAnimationFrame(()=>el.classList.remove("pre"));
+    el.addEventListener("transitionend",function done(ev){if(ev.propertyName==="transform"){el.classList.remove("reveal");el.removeEventListener("transitionend",done)}});
+  }),{rootMargin:"0px 0px -8% 0px"});
+  els.forEach(el=>{
+    const r=el.getBoundingClientRect(); if(r.top<innerHeight) return;
+    const sib=[...el.parentElement.children].indexOf(el); el.style.setProperty("--d",(Math.min(sib,4)*90)+"ms");
+    el.classList.add("pre"); io.observe(el);
+  });
+}
+
+/* 6. Le bandeau défilant s'incline selon la vitesse de défilement */
+if(!RM){
+  const tk=document.querySelector(".ticker"); let last=scrollY, idle;
+  addEventListener("scroll",()=>{const v=clamp((scrollY-last)*.12,-8,8);last=scrollY;tk.style.transform=`skewX(${-v}deg)`;clearTimeout(idle);idle=setTimeout(()=>tk.style.transform="",120)},{passive:true});
+}
+
+/* 7. Une bougie s'envole vers le panier */
+let lastAddEl=null;
+document.addEventListener("pointerdown",e=>{lastAddEl=e.target.closest("[data-add], #studioForm .btn, #giftAdd")},true);
+const _add=addToCart;
+addToCart=function(item){
+  _add(item);
+  if(RM||!lastAddEl) return;
+  const from=lastAddEl.getBoundingClientRect(), to=document.getElementById("cartBtn").getBoundingClientRect();
+  const f=document.createElement("div"); f.className="fly";
+  f.innerHTML=item.kind==="gift"?`<svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="22" rx="4" fill="var(--accent)"/></svg>`:candleSVG(item.palette||PALETTES[item.pal]||PALETTES.rose,{h:.9});
+  document.body.appendChild(f);
+  const x0=from.left+from.width/2-22,y0=from.top-30,x1=to.left+to.width/2-22,y1=to.top+to.height/2-26;
+  f.animate([{transform:`translate(${x0}px,${y0}px) scale(1) rotate(0)`},{transform:`translate(${lerp(x0,x1,.5)}px,${Math.min(y0,y1)-120}px) scale(.9) rotate(-12deg)`,offset:.45},{transform:`translate(${x1}px,${y1}px) scale(.25) rotate(8deg)`,opacity:.3}],{duration:850,easing:"cubic-bezier(.5,0,.4,1)"}).onfinish=()=>f.remove();
+  lastAddEl=null;
+};
+
+/* 8. La coulée, pilotée par le défilement */
+(function pour(){
+  const track=document.getElementById("pourTrack"); if(!track) return;
+  const $=id=>document.getElementById(id);
+  const steps=[...document.querySelectorAll("#pourSteps li")];
+  const BASE="#F3EDE4"; let palKey="rose";
+  $("pourPal").innerHTML=["rose","perle","caramel"].map(k=>`<button type="button" class="opt" data-pk="${k}" aria-pressed="${k===palKey}"><span class="dot" style="background:${PALETTES[k].wax}"></span>${PALETTES[k].name}</button>`).join("");
+  $("pourPal").addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b)return;palKey=b.dataset.pk;$("pourPal").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(lastP)});
+  const seg=(p,a,b)=>clamp((p-a)/(b-a));
+  const drops=[...$("drops").children];
+  let lastP=0, ticking=false;
+  function draw(p){
+    lastP=p; const pal=PALETTES[palKey];
+    const dye=seg(p,.04,.2), tiltIn=seg(p,.2,.28), tiltOut=seg(p,.5,.56), level=seg(p,.27,.52), cure=seg(p,.56,.8), lab=seg(p,.8,.9), fl=seg(p,.9,1);
+    const waxCol=mix(BASE,pal.wax,dye);
+    // gouttes de teinte
+    drops.forEach((d,i)=>{const t=seg(p,.03+i*.05,.09+i*.05);d.setAttribute("cx",196+i*14);d.setAttribute("cy",lerp(40,130,t));d.setAttribute("fill",pal.wax);d.setAttribute("opacity",t>0&&t<1?1:0)});
+    // pichet
+    const tilt=-38*tiltIn*(1-tiltOut), leave=seg(p,.56,.66);
+    $("pitcher").setAttribute("transform",`translate(${160+leave*140} ${120-leave*40}) rotate(${tilt})`);
+    $("pitcher").style.opacity=1-leave;
+    $("pitchWax").setAttribute("fill",waxCol);
+    $("pitchWax").setAttribute("y",lerp(14,62,level));
+    // filet de cire
+    const top=370-150*level, pouring=tiltIn>.9&&tiltOut<.2&&level<1;
+    $("stream").setAttribute("fill",waxCol);
+    $("stream").setAttribute("height",pouring?Math.max(0,top-130):0);
+    // pot
+    $("jarBg").setAttribute("fill",pal.jar);
+    $("jarWax").setAttribute("y",top); $("jarWax").setAttribute("fill",waxCol);
+    $("waxTop").setAttribute("cy",top); $("waxTop").setAttribute("fill",mix(BASE,pal.wax,dye*.85));
+    $("shimmer").setAttribute("x",lerp(10,300,cure)); $("shimmer").setAttribute("opacity",cure>0&&cure<1?.35:0);
+    $("days").textContent=cure>0&&cure<1?`JOUR ${Math.max(1,Math.ceil(cure*10))} / 10`:(cure>=1?"PRÊTE":"");
+    // étiquette + ruban
+    $("label").setAttribute("opacity",lab); $("label").setAttribute("transform",`translate(0 ${(1-lab)*14})`);
+    $("band").setAttribute("fill",pal.band); $("band").setAttribute("height",22*lab);
+    // mèche + flamme
+    const wickH=level>.98?16:0; $("wick").setAttribute("y1",top); $("wick").setAttribute("y2",top-wickH); $("wick").style.opacity=wickH?1:0;
+    $("pFlame").setAttribute("transform",`translate(150 ${top-14}) scale(${fl},${fl*(1+Math.sin(performance.now()/180)*.04)})`);
+    $("pGlow").setAttribute("cy",top-40); $("pGlow").setAttribute("opacity",fl);
+    // textes
+    const idx=p<.22?0:p<.55?1:p<.86?2:3;
+    steps.forEach((s,i)=>s.classList.toggle("on",i===idx));
+    $("pourTemp").textContent=[`${Math.round(lerp(80,65,dye))} °C · teinte ${pal.name}`,`Coulée · ${Math.round(level*100)} %`,`Cure · ${Math.max(1,Math.ceil(cure*10))} jours sur 10`,fl>0?"Prête à briller":"Étiquetage"][idx];
+    $("pourBar").style.width=(p*100)+"%";
+  }
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{ticking=false;const r=track.getBoundingClientRect();const total=r.height-innerHeight;draw(clamp(-r.top/(total||1)))});
+  }
+  addEventListener("scroll",onScroll,{passive:true}); addEventListener("resize",onScroll);
+  draw(0); onScroll();
+  if(!RM) (function flick(){ if(lastP>.9) draw(lastP); requestAnimationFrame(flick)})();
+})();
+</script>
+</body></html>
