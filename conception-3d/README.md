@@ -1,4 +1,4 @@
-# MÉCA·3D — site vitrine conception 3D & calcul mécanique
+# REKA3D — site vitrine conception 3D, calcul & FAO
 
 Site statique (HTML/CSS/JS, sans build) avec motion design :
 scènes 3D temps réel (Three.js), animations au scroll (GSAP + ScrollTrigger),
@@ -12,23 +12,30 @@ curseur « réticule CAO », galerie horizontale, estimateur de prix et formulai
 | `styles.css` | Design (couleurs dans `:root`) |
 | `main.js` | Animations, estimateur, FAQ, formulaire — **configuration en haut du fichier** |
 | `scene3d.js` | Engrenages du hero et équerre (esquisse → modèle → rendu → simulation) |
+| `logo/` | Logo REKA3D (SVG vectoriel + PNG) : version fond sombre, fond clair, icône seule |
 | `vendor/` | Three.js r128, GSAP 3.12.5, ScrollTrigger (copies locales, pas de CDN) |
+
+## Logo
+
+- `reka3d-logo.svg` / `.png` : logo complet pour fond sombre
+- `reka3d-logo-light.svg` / `.png` : logo complet pour fond clair (devis, factures, cartes de visite)
+- `reka3d-logo-cote.svg` : variante avec ligne de cote
+- `reka3d-icon.svg` / `.png` / `-fond.png` : icône seule (photo de profil, favicon)
+
+Couleurs : orange `#ff6b1a`, orange foncé `#b8470c`, acier `#c4ccd6`, fond `#07090d`, bleu `#3ec5ff`.
 
 ## À personnaliser
 
-1. **Nom / marque** : remplacer `MÉCA·3D` dans `index.html` (logo, titre, footer).
-2. **E-mail** : `CONTACT_EMAIL` en haut de `main.js` (et le lien dans `index.html`).
-3. **Tarifs** : cartes de la section `#tarifs` dans `index.html` + objet `PRICING` dans `main.js` (estimateur).
-4. **Délais, engagements, FAQ** : textes dans `index.html`.
-5. **Mentions légales / CGV** : liens `#` du footer à compléter (obligatoire en France pour une activité commerciale).
-6. **Réalisations** : les visuels des cartes « Livrables » sont générés. Vous pouvez les remplacer par
-   vos propres plans, rendus Visualize ou captures (balises `<img>` dans `.dcard-media`).
+1. **E-mail** : `CONTACT_EMAIL` en haut de `main.js` (et le lien `#contactMail` dans `index.html`).
+2. **Tarifs** : section `#tarifs` dans `index.html` + objet `PRICING` dans `main.js` (estimateur).
+3. **Moyens de paiement** : FAQ « Comment se passe le paiement ? ».
+4. **Mentions légales / CGV** : liens `#` du footer à compléter.
+5. **Réalisations** : remplacer les visuels générés des cartes « Livrables » par vos vrais plans, rendus ou programmes.
 
 ## Formulaire
 
 Sans serveur, le formulaire ouvre la messagerie du visiteur avec la demande pré-remplie (`mailto:`).
-Pour recevoir les demandes directement (avec pièces jointes), branchez un service comme Formspree,
-Netlify Forms ou Web3Forms sur `#contactForm`.
+Pour recevoir les demandes directement (avec pièces jointes), branchez Formspree, Netlify Forms ou Web3Forms sur `#contactForm`.
 
 ## Mise en ligne
 

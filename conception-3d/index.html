@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MÉCA·3D — Conception 3D & calcul mécanique</title>
-<meta name="description" content="Bureau d'études indépendant : modélisation 3D SolidWorks & Fusion 360, mises en plan, fichiers DXF, rendus photoréalistes et calcul mécanique. Devis sous 24 h.">
-<meta property="og:title" content="MÉCA·3D — Conception 3D & calcul mécanique">
+<title>REKA3D — Conception 3D, calcul &amp; FAO</title>
+<meta name="description" content="REKA3D : conception 3D SolidWorks &amp; Fusion 360, mises en plan, fichiers DXF, programmation FAO, notes de calcul et simulation. Service 100 % à distance pour les ateliers d'usinage. Devis rapide.">
+<meta property="og:title" content="REKA3D — Conception 3D, calcul &amp; FAO">
 <meta property="og:description" content="De la cote à la pièce prête à produire : modélisation 3D, mise en plan, DXF, rendus et calculs.">
 <meta name="theme-color" content="#07090d">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2307090d'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23ff6b1a' stroke-width='2'/><path d='M16 3v8M16 21v8M3 16h8M21 16h8' stroke='%233ec5ff' stroke-width='1.6'/></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 52 52&quot; role=&quot;img&quot; aria-label=&quot;REKA3D&quot;%3E  %3Cg class=&quot;r3-icon&quot;%3E    %3Cpath d=&quot;M26 2L46.78 14L26 26L5.22 14Z&quot; fill=&quot;%23ff6b1a&quot;/%3E    %3Cpath d=&quot;M5.22 14L26 26L26 50L5.22 38Z&quot; fill=&quot;%23b8470c&quot;/%3E    %3Cpath d=&quot;M26 26L46.78 14L46.78 38L26 50Z&quot; fill=&quot;%23c4ccd6&quot;/%3E    %3Ccircle cx=&quot;.52&quot; cy=&quot;.5&quot; r=&quot;.24&quot; fill=&quot;%2307090d&quot; transform=&quot;matrix%2820.78 -12 0 24 26 26%29&quot;/%3E    %3Cpath d=&quot;M26 2L46.78 14L46.78 38L26 50L5.22 38L5.22 14Z M26 26L46.78 14 M26 26L5.22 14 M26 26V50&quot; fill=&quot;none&quot; stroke=&quot;%2307090d&quot; stroke-width=&quot;1.6&quot; stroke-linejoin=&quot;round&quot;/%3E  %3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,8 +22,13 @@
   <svg viewBox="0 0 120 120">
     <circle class="ring" cx="60" cy="60" r="54"/>
     <circle class="ring-p" id="loaderRing" cx="60" cy="60" r="54"/>
-    <path class="cross" d="M60 20v24M60 76v24M20 60h24M76 60h24"/>
-    <circle class="ring" cx="60" cy="60" r="10"/>
+    <g class="loader-cube" transform="translate(34 34)"><g class="r3-icon">
+    <path d="M26 2L46.78 14L26 26L5.22 14Z" fill="#ff6b1a"/>
+    <path d="M5.22 14L26 26L26 50L5.22 38Z" fill="#b8470c"/>
+    <path d="M26 26L46.78 14L46.78 38L26 50Z" fill="#c4ccd6"/>
+    <circle cx=".52" cy=".5" r=".24" fill="#07090d" transform="matrix(20.78 -12 0 24 26 26)"/>
+    <path d="M26 2L46.78 14L46.78 38L26 50L5.22 38L5.22 14Z M26 26L46.78 14 M26 26L5.22 14 M26 26V50" fill="none" stroke="#07090d" stroke-width="1.6" stroke-linejoin="round"/>
+  </g></g>
   </svg>
   <div class="loader-txt mono">CHARGEMENT DU MODÈLE&nbsp;&nbsp;<b id="loaderPct">0</b>%</div>
 </div>
@@ -39,8 +44,28 @@
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="Accueil">
-    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#ff6b1a" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="#ff6b1a"/><path d="M16 1v8M16 23v8M1 16h8M23 16h8" stroke="#3ec5ff" stroke-width="1.5"/></svg>
-    <span>MÉCA<span class="dotsep">·</span>3D</span>
+    <svg class="logo-svg" viewBox="0 0 284 54" role="img" aria-label="REKA3D">
+  <g class="r3-icon">
+    <path d="M26 2L46.78 14L26 26L5.22 14Z" fill="#ff6b1a"/>
+    <path d="M5.22 14L26 26L26 50L5.22 38Z" fill="#b8470c"/>
+    <path d="M26 26L46.78 14L46.78 38L26 50Z" fill="#c4ccd6"/>
+    <circle cx=".52" cy=".5" r=".24" fill="#07090d" transform="matrix(20.78 -12 0 24 26 26)"/>
+    <path d="M26 2L46.78 14L46.78 38L26 50L5.22 38L5.22 14Z M26 26L46.78 14 M26 26L5.22 14 M26 26V50" fill="none" stroke="#07090d" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <g fill="none" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt" transform="translate(68 6)">
+    <g stroke="#e9eef5">
+      <path d="M3 40V0H16A10 10 0 0 1 16 20H3M14 20L26 40"/>
+      <path d="M62 0H41V40H62M41 20H57"/>
+      <path d="M74 0V40M96 0L74 24M82 15L97 40"/>
+      <path d="M106 40L116 0H122L132 40M110 27H128"/>
+    </g>
+    <g stroke="#ff6b1a" transform="translate(-2 0)">
+      <path d="M147 0H169L157 17H158A11.5 11.5 0 0 1 158 40H145"/>
+      <path d="M183 0H190A20 20 0 0 1 190 40H183Z"/>
+    </g>
+  </g>
+  
+</svg>
   </a>
   <nav class="nav-links" aria-label="Navigation principale">
     <a href="#services">Services</a>
@@ -58,9 +83,10 @@
   <a href="#services">Services <small>01</small></a>
   <a href="#pipeline">Méthode 3D <small>02</small></a>
   <a href="#livrables">Livrables <small>03</small></a>
-  <a href="#tarifs">Tarifs <small>05</small></a>
-  <a href="#faq">FAQ <small>06</small></a>
-  <a href="#contact">Contact <small>07</small></a>
+  <a href="#apropos">À propos <small>04</small></a>
+  <a href="#tarifs">Tarifs <small>06</small></a>
+  <a href="#faq">FAQ <small>07</small></a>
+  <a href="#contact">Contact <small>08</small></a>
 </div>
 
 <main>
@@ -68,19 +94,19 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-left">
-      <div class="tag mono hero-fade"><span class="dot"></span>Disponible · devis sous 24 h</div>
+      <div class="tag mono hero-fade"><span class="dot"></span>Disponible · devis rapide et gratuit</div>
       <h1 class="hero-title">
         <span class="line"><span>De la cote</span></span>
         <span class="line"><span class="outline">à la pièce</span></span>
         <span class="line"><span class="accent">fabricable.</span></span>
       </h1>
-      <p class="hero-sub hero-fade">Modélisation 3D <b>SolidWorks</b> &amp; <b>Fusion 360</b>, mises en plan normalisées, fichiers DXF pour la découpe, rendus photoréalistes et calculs de dimensionnement. Un bureau d'études indépendant et réactif, pour vos prototypes comme pour vos séries.</p>
+      <p class="hero-sub hero-fade">Conception 3D sur <b>SolidWorks</b> &amp; <b>Fusion 360</b>, mises en plan cotées, fichiers DXF, programmation FAO, notes de calcul et simulation. Votre bureau d'études à distance, pensé pour les ateliers qui usinent beaucoup.</p>
       <div class="hero-cta hero-fade">
         <a class="btn btn-primary magnetic" href="#contact">Démarrer un projet <span class="arrow">→</span></a>
         <a class="btn btn-ghost magnetic" href="#services">Voir les services</a>
       </div>
       <div class="hero-stats hero-fade">
-        <div class="stat"><b><span data-count="24">24</span><sup>h</sup></b><small>pour recevoir votre devis</small></div>
+        <div class="stat"><b><span data-count="24">24</span><sup>h</sup></b><small>en général pour recevoir votre devis</small></div>
         <div class="stat"><b><span data-count="12">12</span><sup>+</sup></b><small>formats d'échange livrés</small></div>
         <div class="stat"><b><span data-count="100">100</span><sup>%</sup></b><small>des fichiers sources vous appartiennent</small></div>
       </div>
@@ -115,13 +141,13 @@
       <span class="marquee-item fmt">.STEP</span>
       <span class="marquee-item">SolidWorks Visualize</span>
       <span class="marquee-item fmt">.DXF</span>
-      <span class="marquee-item">SolidWorks Simulation</span>
+      <span class="marquee-item">Simulation Fusion 360</span>
       <span class="marquee-item fmt">.DWG</span>
-      <span class="marquee-item">Tôlerie</span>
-      <span class="marquee-item fmt">.IGES</span>
+      <span class="marquee-item">FAO Fusion 360</span>
+      <span class="marquee-item fmt">.NC · G-code</span>
       <span class="marquee-item">Mise en plan ISO</span>
       <span class="marquee-item fmt">.STL · .3MF</span>
-      <span class="marquee-item">Éléments finis</span>
+      <span class="marquee-item">Note de calcul</span>
       <span class="marquee-item fmt">.PDF</span>
     </div>
   </div>
@@ -135,7 +161,7 @@
         <span class="eyebrow">01 — Services</span>
         <h2 class="h2" data-split>Tout pour passer de l'idée <em>à l'atelier.</em></h2>
       </div>
-      <p class="lead reveal">Vous fournissez des cotes, un croquis, une photo ou une pièce existante. Je vous livre des fichiers propres, exploitables directement par votre fabricant, votre imprimante 3D ou votre service marketing.</p>
+      <p class="lead reveal">Vous fournissez des cotes, un croquis, une photo ou une pièce existante. Je vous livre des fichiers propres, exploitables directement par votre atelier, votre machine ou votre fournisseur.</p>
     </div>
 
     <div class="bento">
@@ -145,8 +171,8 @@
           <span class="num">/01</span>
         </div>
         <h3>Modélisation 3D</h3>
-        <p>Création de pièces et d'assemblages selon vos cotes, croquis à main levée, photos ou pièces existantes. Modèles paramétriques propres, arbre de construction lisible, prêts à être modifiés.</p>
-        <ul><li>Pièces &amp; assemblages</li><li>Tôlerie / mécano-soudé</li><li>SLDPRT · F3D · STEP</li></ul>
+        <p>Création de pièces selon vos cotes, croquis à main levée, photos ou pièces existantes. Modèles paramétriques propres, faciles à modifier.</p>
+        <ul><li>Pièces &amp; petits assemblages</li><li>Tôlerie</li><li>SLDPRT · F3D · STEP</li></ul>
         <div class="card-illus">
           <svg class="draw" viewBox="0 0 400 120" fill="none" stroke="#3ec5ff" stroke-width="1.2">
             <path d="M150 30l50-18 50 18-50 18z"/><path d="M150 30v52l50 18V48"/><path d="M250 30v52l-50 18"/>
@@ -164,8 +190,8 @@
           <span class="num">/02</span>
         </div>
         <h3>Mise en plan</h3>
-        <p>Plans de définition normalisés ISO : vues, coupes, cotation fonctionnelle, tolérances dimensionnelles et géométriques (GPS), états de surface, nomenclature et cartouche à votre nom.</p>
-        <ul><li>Plans de fabrication</li><li>Plans d'ensemble + BOM</li><li>PDF · DWG</li></ul>
+        <p>Plans de définition cotés selon les normes ISO : vues, coupes, cotation, tolérances, états de surface et cartouche. Prêts à partir à l'atelier.</p>
+        <ul><li>Plans de fabrication</li><li>Plans d'ensemble + nomenclature</li><li>PDF · DWG</li></ul>
         <div class="card-illus">
           <svg class="draw" viewBox="0 0 400 120" fill="none" stroke="#3ec5ff" stroke-width="1.2">
             <rect x="90" y="25" width="120" height="70"/><circle cx="150" cy="60" r="18"/>
@@ -184,7 +210,7 @@
           <span class="num">/03</span>
         </div>
         <h3>Fichiers DXF</h3>
-        <p>Fichiers 2D prêts pour la découpe laser, plasma, jet d'eau ou l'usinage : contours nettoyés, développés de tôlerie, calques par opération.</p>
+        <p>Fichiers 2D prêts pour la découpe laser, plasma ou jet d'eau : contours fermés et nettoyés, développés de tôlerie, imbrication sur la tôle.</p>
         <ul><li>Développés</li><li>Imbrication</li><li>DXF · DWG</li></ul>
       </article>
 
@@ -194,8 +220,8 @@
           <span class="num">/04</span>
         </div>
         <h3>Rendus &amp; visuels</h3>
-        <p>Images photoréalistes SolidWorks Visualize ou Fusion pour fiches produit, présentations, crowdfunding. Vues éclatées et animations.</p>
-        <ul><li>Packshots HD</li><li>Vues éclatées</li><li>Animations</li></ul>
+        <p>Images réalistes de vos pièces (SolidWorks Visualize, Fusion) pour vos devis, catalogues, présentations clients ou réseaux sociaux.</p>
+        <ul><li>Images HD</li><li>Vues éclatées</li><li>Fond transparent</li></ul>
       </article>
 
       <article class="card c-calc reveal-card">
@@ -203,26 +229,60 @@
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-7"/><circle cx="20" cy="5" r="1"/></svg></div>
           <span class="num">/05</span>
         </div>
-        <h3>Calcul mécanique</h3>
-        <p>Dimensionnement et vérification : RDM, assemblages vissés, simulation par éléments finis, coefficient de sécurité et note de calcul claire.</p>
-        <ul><li>RDM</li><li>FEA statique / modale</li><li>Note de calcul</li></ul>
+        <h3>Calcul &amp; simulation</h3>
+        <p>Notes de calcul RDM sous Excel ou manuscrites, rapport clair, et simulation statique sous Fusion 360 : contraintes, déplacements, coefficient de sécurité.</p>
+        <ul><li>Note de calcul Excel</li><li>Simulation Fusion 360</li><li>Rapport PDF</li></ul>
+        <div class="card-illus">
+          <svg class="draw" viewBox="0 0 400 120" fill="none" stroke-width="1.2">
+            <rect x="70" y="40" width="260" height="12" stroke="#3ec5ff"/>
+            <path d="M70 52l-10 16h20z M330 52l-10 16h20z" stroke="#3ec5ff"/>
+            <path d="M200 8v28M194 28l6 8 6-8" stroke="#ff6b1a"/>
+            <path d="M70 84L200 110L330 84Z" stroke="#ff6b1a" stroke-dasharray="4 3"/>
+            <path d="M70 84H330" stroke="#5b6677"/>
+            <text x="208" y="20" fill="#ff8a4a" stroke="none" font-family="JetBrains Mono, monospace" font-size="10">F</text>
+            <text x="250" y="114" fill="#8a96a8" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">M max</text>
+            <text x="20" y="30" fill="#8a96a8" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">σ = M·v / I</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card c-fao reveal-card">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M10 2h4v4h-4z"/><path d="M10.5 6h3v8l-1.5 2-1.5-2z"/><path d="M9 9l6 2M9 12l6 2"/><path d="M3 21h18M5 21v-3h14v3"/></svg></div>
+          <span class="num">/06</span>
+        </div>
+        <h3>Programmation FAO</h3>
+        <p>Parcours d'outils et programme CN générés sous Fusion 360 pour votre machine, avec l'outillage que vous indiquez. Choix des outils et des conditions de coupe en option.</p>
+        <ul><li>Fusion 360 FAO</li><li>Programme CN</li><li>Fiche outils</li></ul>
+        <div class="card-illus">
+          <svg class="draw" viewBox="0 0 400 120" fill="none" stroke-width="1.2">
+            <rect x="90" y="12" width="220" height="96" stroke="#5b6677"/>
+            <rect x="120" y="30" width="160" height="60" rx="12" stroke="#3ec5ff"/>
+            <rect x="110" y="22" width="180" height="76" rx="18" stroke="#ff6b1a"/>
+            <path d="M140 46H260M140 58H260M140 70H260M260 46V58M140 58V70" stroke="#ff6b1a"/>
+            <circle cx="290" cy="60" r="6" stroke="#e9eef5"/>
+            <text x="318" y="40" fill="#3ec5ff" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">G01</text>
+            <text x="318" y="54" fill="#8a96a8" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">X120.</text>
+            <text x="318" y="68" fill="#8a96a8" stroke="none" font-family="JetBrains Mono, monospace" font-size="9">F800</text>
+          </svg>
+        </div>
       </article>
     </div>
 
     <div class="extras-head">
       <h3 data-split>Et aussi…</h3>
-      <p class="reveal">Des prestations complémentaires pour couvrir tout le cycle de développement de votre produit.</p>
+      <p class="reveal">Des prestations complémentaires, directement utiles à l'atelier.</p>
     </div>
     <div class="extras">
-      <div class="extra reveal-extra"><span class="k">A</span><div><h4>Rétro-conception</h4><p>Une pièce cassée, introuvable ou sans plan ? Je la remesure et la remodélise à l'identique ou améliorée.</p></div></div>
-      <div class="extra reveal-extra"><span class="k">B</span><div><h4>Préparation impression 3D</h4><p>Export STL / 3MF, adaptation de la géométrie aux procédés FDM, SLA ou SLS, tolérances d'assemblage.</p></div></div>
-      <div class="extra reveal-extra"><span class="k">C</span><div><h4>Plans papier → 3D</h4><p>Numérisation de vieux plans, scans ou DWG 2D en modèles 3D paramétriques exploitables.</p></div></div>
-      <div class="extra reveal-extra"><span class="k">D</span><div><h4>Conversion &amp; réparation</h4><p>Fichiers STEP corrompus, changements de format, reconstruction de fonctions sur modèles importés.</p></div></div>
-      <div class="extra reveal-extra"><span class="k">E</span><div><h4>Optimisation &amp; allègement</h4><p>Réduction de matière et de coût, optimisation topologique, choix matière et procédé (DFM).</p></div></div>
-      <div class="extra reveal-extra"><span class="k">F</span><div><h4>Gabarits &amp; outillages</h4><p>Montages d'usinage, de soudage ou de contrôle sur mesure pour votre atelier.</p></div></div>
-      <div class="extra reveal-extra"><span class="k">G</span><div><h4>Notices &amp; vues éclatées</h4><p>Documentation de montage et de maintenance, repérage, nomenclatures illustrées.</p></div></div>
-      <div class="extra reveal-extra"><span class="k">H</span><div><h4>Étude cinématique</h4><p>Animation de mécanismes, détection de collisions, courses et débattements.</p></div></div>
-      <div class="extra reveal-extra"><span class="k">I</span><div><h4>Accompagnement projet</h4><p>Conseil en conception, revue de plans, interface avec vos fournisseurs et sous-traitants.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">A</span><div><h4>Rétro-conception</h4><p>Une pièce cassée ou sans plan ? Relevé de cotes sur la pièce ou à partir de photos, puis remodélisation.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">B</span><div><h4>Gammes d'usinage</h4><p>Ordre des phases, mises en position et contrats de phase pour préparer la fabrication.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">C</span><div><h4>Outils &amp; conditions de coupe</h4><p>Choix des outils, vitesses de coupe et avances adaptés à votre matière et à votre machine.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">D</span><div><h4>Plans papier → 3D</h4><p>Reprise de vieux plans, scans ou DWG 2D en modèles 3D et plans propres.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">E</span><div><h4>Modification de plans</h4><p>Mise à jour de cotes, ajout de tolérances, remise au propre d'un plan ou d'un modèle existant.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">F</span><div><h4>Conversion de fichiers</h4><p>STEP, IGES, STL, DXF, DWG, PDF : le bon format pour votre fournisseur ou votre machine.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">G</span><div><h4>Préparation impression 3D</h4><p>Export STL / 3MF et adaptation de la pièce au procédé d'impression.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">H</span><div><h4>Montages &amp; gabarits simples</h4><p>Montages d'usinage, de perçage ou de soudage pour fiabiliser vos séries.</p></div></div>
+      <div class="extra reveal-extra"><span class="k">I</span><div><h4>Vues éclatées &amp; nomenclatures</h4><p>Documents de montage clairs, repérage et liste des pièces.</p></div></div>
     </div>
   </div>
 </section>
@@ -273,8 +333,8 @@
         <div class="pipe-step" data-step="3">
           <span class="k">ÉTAPE 04</span>
           <h3>Simulation &amp; calcul</h3>
-          <p>Contraintes de Von Mises, déplacements, coefficient de sécurité. On valide — ou on optimise — avant de lancer la fabrication, avec une note de calcul à l'appui.</p>
-          <div class="chips"><span>Von Mises</span><span>Déformée</span><span>Facteur de sécurité</span></div>
+          <p>Contraintes, déplacements et coefficient de sécurité sous Fusion 360, ou note de calcul RDM sous Excel. On vérifie la pièce avant de lancer la fabrication.</p>
+          <div class="chips"><span>Fusion 360</span><span>Note de calcul</span><span>Coefficient de sécurité</span></div>
         </div>
       </div>
     </div>
@@ -331,7 +391,7 @@
         <div class="dcard-body">
           <h3>Plan de définition</h3>
           <p>Vues, coupes, cotation ISO, tolérances et cartouche : le document de référence pour votre usineur.</p>
-          <div class="meta"><span>ISO 128</span><span>· GPS</span><span>· A4 → A0</span></div>
+          <div class="meta"><span>Normes ISO</span><span>· Tolérances</span><span>· A4 → A0</span></div>
         </div>
       </article>
 
@@ -370,6 +430,48 @@
         </div>
       </article>
 
+      <!-- FAO -->
+      <article class="dcard">
+        <div class="dcard-media">
+          <svg viewBox="0 0 400 300" fill="none" stroke-width="1.2">
+            <rect width="400" height="300" fill="#0a0f15"/>
+            <rect x="24" y="36" width="210" height="228" stroke="#2a3a4c" stroke-dasharray="4 4"/>
+            <rect x="54" y="72" width="150" height="156" rx="14" stroke="#3ec5ff"/>
+            <circle cx="129" cy="150" r="30" stroke="#3ec5ff"/>
+            <g stroke="#7a3a14"><circle cx="129" cy="150" r="20"/><circle cx="129" cy="150" r="10"/>
+              <path d="M64 64H194Q212 64 212 82V218Q212 236 194 236H64Q46 236 46 218V82Q46 64 64 64Z"/></g>
+            <path id="faoPath" d="M58 52H200Q224 52 224 76V224Q224 248 200 248H58Q34 248 34 224V76Q34 52 58 52Z" stroke="#2c5674"/>
+            <path d="M58 52H200Q224 52 224 76V224Q224 248 200 248H58Q34 248 34 224V76Q34 52 58 52Z" stroke="#ff6b1a" stroke-width="2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">
+              <animate attributeName="stroke-dashoffset" from="100" to="0" dur="6s" repeatCount="indefinite"/>
+            </path>
+            <g><circle r="7" stroke="#e9eef5" fill="#0a0f15"/><circle r="2" fill="#ff6b1a"/>
+              <animateMotion dur="6s" repeatCount="indefinite" path="M58 52H200Q224 52 224 76V224Q224 248 200 248H58Q34 248 34 224V76Q34 52 58 52Z"/></g>
+            <g font-family="JetBrains Mono, monospace" font-size="9" stroke="none">
+              <rect x="252" y="36" width="128" height="228" rx="6" fill="#0d151f" stroke="#1d2a38"/>
+              <text x="262" y="56" fill="#5b6677">%</text>
+              <text x="262" y="72" fill="#5b6677">O1001 (REKA3D)</text>
+              <text x="262" y="88" fill="#3ec5ff">T1 M6 <tspan fill="#5b6677">(FR Ø10)</tspan></text>
+              <text x="262" y="104" fill="#e9eef5">S3200 M3</text>
+              <text x="262" y="120" fill="#3ec5ff">G0 <tspan fill="#e9eef5">X-5. Y-5.</tspan></text>
+              <text x="262" y="136" fill="#3ec5ff">G43 <tspan fill="#e9eef5">Z15. H1</tspan></text>
+              <text x="262" y="152" fill="#3ec5ff">G1 <tspan fill="#e9eef5">Z-2. F300</tspan></text>
+              <text x="262" y="168" fill="#3ec5ff">G1 <tspan fill="#e9eef5">X150. F800</tspan></text>
+              <text x="262" y="184" fill="#3ec5ff">G2 <tspan fill="#e9eef5">X160. Y10. R10.</tspan></text>
+              <text x="262" y="200" fill="#3ec5ff">G1 <tspan fill="#e9eef5">Y196.</tspan></text>
+              <text x="262" y="216" fill="#5b6677">…</text>
+              <text x="262" y="232" fill="#e9eef5">M30</text>
+              <text x="262" y="248" fill="#5b6677">%</text>
+            </g>
+          </svg>
+          <span class="badge">FAO · PROGRAMME CN</span>
+        </div>
+        <div class="dcard-body">
+          <h3>Programme CN</h3>
+          <p>Parcours d'outils générés sous Fusion 360 et post-processés pour votre machine, avec l'outillage que vous indiquez.</p>
+          <div class="meta"><span>Fraisage</span><span>· Fiche outils</span><span>· Post-processeur</span></div>
+        </div>
+      </article>
+
       <!-- Render -->
       <article class="dcard">
         <div class="dcard-media render-bg">
@@ -391,8 +493,8 @@
         </div>
         <div class="dcard-body">
           <h3>Simulation éléments finis</h3>
-          <p>Cartes de contraintes et de déplacements, zones critiques identifiées, pistes d'optimisation.</p>
-          <div class="meta"><span>Statique</span><span>· Modale</span><span>· Fatigue</span></div>
+          <p>Contraintes, déplacements et coefficient de sécurité, présentés dans un rapport clair.</p>
+          <div class="meta"><span>Fusion 360</span><span>· Statique</span><span>· Rapport PDF</span></div>
         </div>
       </article>
 
@@ -418,7 +520,7 @@
         <div class="dcard-body">
           <h3>Note de calcul</h3>
           <p>Hypothèses, chargements, méthode et résultats présentés clairement, pour décider en confiance.</p>
-          <div class="meta"><span>RDM</span><span>· Eurocode</span><span>· Hypothèses tracées</span></div>
+          <div class="meta"><span>RDM</span><span>· Excel</span><span>· Manuscrite ou rapport</span></div>
         </div>
       </article>
 
@@ -451,12 +553,30 @@
   </div>
 </section>
 
+<!-- ============ ABOUT ============ -->
+<section class="section" id="apropos" style="padding-bottom:20px">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow">04 — À propos</span>
+      <h2 class="h2" data-split>Un profil <em>atelier</em> derrière l'écran.</h2>
+    </div>
+    <div class="about-body">
+      <p class="lead reveal">Formé en Génie Mécanique et Productique (GMP) et aujourd'hui en dernière année d'école d'ingénieur, je conçois des pièces pensées pour être usinées : cotation lisible, tolérances réalistes, choix compatibles avec vos machines.</p>
+      <div class="about-points">
+        <div class="ap reveal"><b>Conception orientée fabrication</b><span>Je pense usinage dès la modélisation : prise de pièce, outils, accessibilité.</span></div>
+        <div class="ap reveal"><b>SolidWorks &amp; Fusion 360</b><span>SolidWorks pour la conception et la mise en plan, Fusion 360 pour la simulation et la FAO.</span></div>
+        <div class="ap reveal"><b>100 % à distance</b><span>Pour les ateliers et industriels qui usinent beaucoup mais n'ont pas de bureau d'études.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ PROCESS ============ -->
 <section class="section" id="processus">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">04 — Processus</span>
+        <span class="eyebrow">05 — Processus</span>
         <h2 class="h2" data-split>Simple, <em>transparent,</em> rapide.</h2>
       </div>
       <p class="lead reveal">Un interlocuteur unique du premier croquis à la livraison. Vous savez à chaque étape où en est votre projet.</p>
@@ -464,11 +584,11 @@
 
     <div class="process" id="process">
       <div class="process-line"><i id="processLine"></i></div>
-      <div class="pstep"><div class="dot">01</div><div><h3>Vous décrivez votre besoin</h3><p>Cotes, croquis, photos, fichiers existants, contraintes de fabrication, quantité visée : tout ce qui aide à comprendre votre pièce.</p></div><span class="when">J0</span></div>
-      <div class="pstep"><div class="dot">02</div><div><h3>Devis ferme sous 24 h</h3><p>Prix forfaitaire, délai et liste précise des livrables. Pas de surprise sur la facture.</p></div><span class="when">J+1</span></div>
-      <div class="pstep"><div class="dot">03</div><div><h3>Conception</h3><p>Modélisation, plans, calculs. Je vous partage des captures intermédiaires pour valider la direction.</p></div><span class="when">J+2 → J+5</span></div>
-      <div class="pstep"><div class="dot">04</div><div><h3>Ajustements</h3><p>Deux cycles de modifications inclus pour que le résultat corresponde exactement à votre besoin.</p></div><span class="when">AU BESOIN</span></div>
-      <div class="pstep"><div class="dot">05</div><div><h3>Livraison des fichiers</h3><p>Fichiers natifs + formats neutres, plans PDF, DXF, rendus. Propriété intégrale, sans frais cachés.</p></div><span class="when">LIVRÉ ✓</span></div>
+      <div class="pstep"><div class="dot">01</div><div><h3>Vous décrivez votre besoin</h3><p>Cotes, croquis, photos, fichiers existants, contraintes de fabrication, quantité visée : tout ce qui aide à comprendre votre pièce.</p></div><span class="when">BRIEF</span></div>
+      <div class="pstep"><div class="dot">02</div><div><h3>Devis rapide et gratuit</h3><p>Prix ferme et liste précise des livrables, en général sous 24 h. Pas de surprise sur la facture.</p></div><span class="when">DEVIS</span></div>
+      <div class="pstep"><div class="dot">03</div><div><h3>Conception</h3><p>Modélisation, plans, calculs. Je vous partage des captures intermédiaires pour valider la direction.</p></div><span class="when">SUIVI</span></div>
+      <div class="pstep"><div class="dot">04</div><div><h3>Ajustements</h3><p>Deux séries de retouches incluses après la première version, pour que le résultat corresponde exactement à votre besoin.</p></div><span class="when">2 CYCLES INCLUS</span></div>
+      <div class="pstep"><div class="dot">05</div><div><h3>Livraison des fichiers</h3><p>Fichiers natifs + formats neutres, plans PDF, DXF, rendus. Propriété intégrale, sans frais cachés.</p></div><span class="when">FICHIERS ✓</span></div>
     </div>
   </div>
 </section>
@@ -478,35 +598,55 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">05 — Tarifs</span>
-        <h2 class="h2" data-split>Des forfaits <em>clairs.</em></h2>
+        <span class="eyebrow">06 — Tarifs</span>
+        <h2 class="h2" data-split>Petits travaux, <em>prix clairs.</em></h2>
       </div>
-      <p class="lead reveal">Tarifs indicatifs HT. Chaque projet fait l'objet d'un devis ferme et gratuit avant de démarrer.</p>
+      <p class="lead reveal">Prix de départ HT en euros, pour une pièce simple. Le prix final dépend de la complexité et vous est confirmé dans un devis gratuit, avant tout démarrage.</p>
     </div>
 
     <div class="pricing">
       <div class="price reveal-price">
-        <h3>Pièce simple</h3>
-        <p class="desc">Une pièce à partir de vos cotes, idéale pour l'usinage ou l'impression 3D.</p>
-        <div class="amount"><small>dès</small>49 €<sub>HT</sub></div>
-        <ul><li>Modèle 3D natif + STEP</li><li>1 plan de définition PDF</li><li>1 cycle de modifications</li><li>Livraison 48–72 h</li></ul>
-        <a class="btn magnetic" href="#contact" data-offer="Pièce simple">Choisir <span class="arrow">→</span></a>
+        <h3>Conception</h3>
+        <p class="desc">Modèles 3D, plans et fichiers de découpe.</p>
+        <ul class="rates">
+          <li><span>Modélisation 3D d'une pièce<small>Natif + STEP</small></span><b><i>dès</i>15 €</b></li>
+          <li><span>Mise en plan<small>Plan coté PDF / DWG</small></span><b><i>dès</i>10 €</b></li>
+          <li><span>Fichier DXF de découpe<small>Laser, plasma, jet d'eau</small></span><b><i>dès</i>8 €</b></li>
+          <li><span>Modification d'un fichier<small>Modèle ou plan existant</small></span><b><i>dès</i>8 €</b></li>
+          <li><span>Rendu réaliste<small>1 image HD</small></span><b><i>dès</i>15 €</b></li>
+        </ul>
+        <a class="btn magnetic" href="#contact" data-offer="Conception">Demander un devis <span class="arrow">→</span></a>
       </div>
       <div class="price featured reveal-price">
-        <span class="ribbon">LE PLUS DEMANDÉ</span>
-        <h3>Projet complet</h3>
-        <p class="desc">Pièces ou assemblage, prêts pour la fabrication et la communication.</p>
-        <div class="amount"><small>dès</small>190 €<sub>HT</sub></div>
-        <ul><li>Assemblage jusqu'à 10 pièces</li><li>Mises en plan complètes + nomenclature</li><li>Fichiers DXF de découpe</li><li>2 rendus photoréalistes HD</li><li>2 cycles de modifications</li></ul>
-        <a class="btn btn-primary magnetic" href="#contact" data-offer="Projet complet">Choisir <span class="arrow">→</span></a>
+        <span class="ribbon">PACK ATELIER</span>
+        <h3>Pièce prête à usiner</h3>
+        <p class="desc">Tout ce qu'il faut à l'atelier pour fabriquer une pièce simple.</p>
+        <div class="amount"><small>dès</small>39 €<sub>HT</sub></div>
+        <p class="save mono">au lieu de 50 € à l'unité</p>
+        <ul><li>Modèle 3D natif + STEP</li><li>Plan de définition coté (PDF)</li><li>Programme FAO pour votre machine</li><li>2 cycles de modifications inclus</li></ul>
+        <a class="btn btn-primary magnetic" href="#contact" data-offer="Pack pièce prête à usiner">Choisir ce pack <span class="arrow">→</span></a>
       </div>
       <div class="price reveal-price">
-        <h3>Étude &amp; calcul</h3>
-        <p class="desc">Dimensionnement, vérification et optimisation de vos pièces critiques.</p>
-        <div class="amount" style="font-size:44px">Sur devis</div>
-        <ul><li>Calculs RDM / assemblages</li><li>Simulation éléments finis</li><li>Note de calcul détaillée</li><li>Recommandations d'optimisation</li></ul>
-        <a class="btn magnetic" href="#contact" data-offer="Étude & calcul">Me consulter <span class="arrow">→</span></a>
+        <h3>Calcul &amp; fabrication</h3>
+        <p class="desc">Vérifier la pièce et préparer l'usinage.</p>
+        <ul class="rates">
+          <li><span>Note de calcul RDM<small>Excel ou manuscrite</small></span><b><i>dès</i>25 €</b></li>
+          <li><span>Simulation + rapport<small>Fusion 360, statique</small></span><b><i>dès</i>35 €</b></li>
+          <li><span>Programme FAO<small>Avec vos outils</small></span><b><i>dès</i>25 €</b></li>
+          <li><span>Choix outils &amp; conditions de coupe<small>En complément de la FAO</small></span><b><i>+</i>10 €</b></li>
+          <li><span>Gamme d'usinage<small>Contrats de phase</small></span><b><i>dès</i>20 €</b></li>
+        </ul>
+        <a class="btn magnetic" href="#contact" data-offer="Calcul & fabrication">Demander un devis <span class="arrow">→</span></a>
       </div>
+    </div>
+
+    <div class="quote-banner reveal">
+      <div>
+        <span class="eyebrow">Projets plus importants</span>
+        <h3>Assemblages, séries de pièces, projets complets : <span class="accent">sur devis.</span></h3>
+        <p>Tarif dégressif selon le volume, et remise pour les clients réguliers.</p>
+      </div>
+      <a class="btn btn-primary magnetic" href="#contact" data-offer="Projet sur devis">Demander un devis <span class="arrow">→</span></a>
     </div>
 
     <div class="estimator reveal" id="estimator">
@@ -515,7 +655,7 @@
         <p>Ajustez les paramètres pour obtenir un ordre de grandeur immédiat.</p>
         <div class="field">
           <div class="field-label"><span>Nombre de pièces</span><b id="estPartsVal">1</b></div>
-          <input type="range" id="estParts" min="1" max="30" value="1" aria-label="Nombre de pièces">
+          <input type="range" id="estParts" min="1" max="20" value="1" aria-label="Nombre de pièces">
         </div>
         <div class="field">
           <div class="field-label"><span>Complexité</span></div>
@@ -527,24 +667,27 @@
           </div>
         </div>
         <div class="field">
-          <div class="field-label"><span>Livrables</span></div>
+          <div class="field-label"><span>Livrables (le modèle 3D est inclus)</span></div>
           <div class="checks" id="estOpts">
             <label class="chip"><input type="checkbox" value="plan" checked><span>Mise en plan</span></label>
             <label class="chip"><input type="checkbox" value="dxf"><span>DXF</span></label>
-            <label class="chip"><input type="checkbox" value="render"><span>Rendus</span></label>
-            <label class="chip"><input type="checkbox" value="calc"><span>Calcul</span></label>
-            <label class="chip"><input type="checkbox" value="rush"><span>Urgent (48 h)</span></label>
+            <label class="chip"><input type="checkbox" value="render"><span>Rendu</span></label>
+            <label class="chip"><input type="checkbox" value="fao"><span>Programme FAO</span></label>
+            <label class="chip"><input type="checkbox" value="tools"><span>Choix outils</span></label>
+            <label class="chip"><input type="checkbox" value="calc"><span>Note de calcul</span></label>
+            <label class="chip"><input type="checkbox" value="sim"><span>Simulation</span></label>
+            <label class="chip"><input type="checkbox" value="prio"><span>Prioritaire</span></label>
           </div>
         </div>
       </div>
       <div class="est-out">
         <div>
           <span class="lbl">Estimation indicative</span>
-          <div class="est-price"><span id="estLow">60</span>–<span id="estHigh">80</span> € <small>HT</small></div>
-          <div class="est-days" id="estDays">≈ 2 jours ouvrés</div>
+          <div class="est-price"><span id="estLow">25</span>–<span id="estHigh">30</span> € <small>HT</small></div>
+          <div class="est-days" id="estDays">Délai précisé dans votre devis</div>
         </div>
         <div>
-          <p class="est-note">Fourchette non contractuelle, calculée à partir des forfaits ci-dessus. Le devis final dépend de vos plans et contraintes.</p>
+          <p class="est-note">Fourchette non contractuelle, calculée à partir des prix de départ. Le devis final dépend de vos plans et de vos contraintes.</p>
           <a class="btn btn-primary magnetic" href="#contact" id="estCta" style="width:100%;justify-content:center">Recevoir mon devis précis <span class="arrow">→</span></a>
         </div>
       </div>
@@ -556,34 +699,46 @@
 <section class="section" id="faq" style="padding-top:40px">
   <div class="wrap faq-grid">
     <div>
-      <span class="eyebrow">06 — FAQ</span>
+      <span class="eyebrow">07 — FAQ</span>
       <h2 class="h2" data-split>Questions <em>fréquentes.</em></h2>
       <p class="lead reveal" style="margin-top:24px">Une autre question ? <a href="#contact" class="accent">Écrivez-moi</a>, je réponds rapidement.</p>
     </div>
     <div class="faq-list">
       <div class="faq-item reveal-faq">
         <button class="faq-q" aria-expanded="false">De quoi avez-vous besoin pour démarrer ?<span class="pm"></span></button>
-        <div class="faq-a"><p>Un croquis coté (même à main levée), des photos avec quelques mesures, un plan existant ou la pièce elle-même. Indiquez aussi le procédé de fabrication envisagé et la matière si vous la connaissez : je vous guide pour le reste.</p></div>
+        <div class="faq-a"><p>Un croquis coté (même à main levée), des photos avec quelques mesures, un plan existant ou la pièce elle-même. Indiquez aussi la matière et le procédé prévus. Pour la FAO, précisez votre machine, sa commande numérique et vos outils.</p></div>
       </div>
       <div class="faq-item reveal-faq">
-        <button class="faq-q" aria-expanded="false">Quels formats de fichiers livrez-vous ?<span class="pm"></span></button>
-        <div class="faq-a"><p>Formats natifs SolidWorks (SLDPRT, SLDASM, SLDDRW) ou Fusion 360 (F3D), formats neutres STEP, IGES, Parasolid, STL, 3MF, ainsi que DXF / DWG pour la 2D et PDF pour les plans. Tout autre format sur demande.</p></div>
+        <button class="faq-q" aria-expanded="false">Travaillez-vous avec des clients à l'étranger ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Oui, tout se fait à distance : échanges par e-mail ou messagerie, fichiers envoyés par lien de téléchargement, paiement international. Où que soit votre atelier, le fonctionnement est le même.</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">Pouvez-vous programmer ma machine CN ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Je génère sous Fusion 360 les parcours d'outils et le programme CN pour votre machine, avec l'outillage que vous m'indiquez. Je peux aussi choisir les outils et les conditions de coupe, en supplément. Une vérification à vide ou en simulation sur votre machine reste recommandée avant la première pièce.</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">Que veut dire « 2 cycles de modifications » ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Après la première version, vous pouvez demander deux séries de retouches incluses dans le prix (une cote, un détail, un format…). Au-delà, ou si le besoin change, les modifications sont chiffrées à part, toujours avec votre accord.</p></div>
       </div>
       <div class="faq-item reveal-faq">
         <button class="faq-q" aria-expanded="false">Mes données restent-elles confidentielles ?<span class="pm"></span></button>
-        <div class="faq-a"><p>Oui. Vos fichiers ne sont jamais partagés ni réutilisés. Je signe volontiers un accord de confidentialité (NDA) avant tout échange technique.</p></div>
+        <div class="faq-a"><p>Oui. Vos fichiers ne sont jamais partagés ni réutilisés. Sur demande, je signe un accord de confidentialité (NDA) : un document qui m'engage par écrit à ne rien divulguer de votre projet.</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">Quels formats de fichiers livrez-vous ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Formats natifs SolidWorks (SLDPRT, SLDASM, SLDDRW) ou Fusion 360 (F3D), formats neutres STEP, IGES, STL, 3MF, DXF / DWG pour la 2D, PDF pour les plans et programmes CN selon le post-processeur de votre machine.</p></div>
       </div>
       <div class="faq-item reveal-faq">
         <button class="faq-q" aria-expanded="false">Quels sont les délais ?<span class="pm"></span></button>
-        <div class="faq-a"><p>48 à 72 h pour une pièce simple, 3 à 10 jours ouvrés pour un projet complet selon sa taille. Une option urgente est possible selon les disponibilités.</p></div>
+        <div class="faq-a"><p>Ils dépendent de la pièce et du planning en cours : le délai est indiqué clairement dans chaque devis, avant que vous ne validiez. Une option prioritaire est possible.</p></div>
+      </div>
+      <div class="faq-item reveal-faq">
+        <button class="faq-q" aria-expanded="false">Comment se passe le paiement ?<span class="pm"></span></button>
+        <div class="faq-a"><p>Devis gratuit. Pour une première commande, un acompte de 50 % est demandé au lancement et le solde à la livraison des fichiers. Paiement par virement international, PayPal ou Wise.</p></div>
       </div>
       <div class="faq-item reveal-faq">
         <button class="faq-q" aria-expanded="false">À qui appartiennent les fichiers ?<span class="pm"></span></button>
         <div class="faq-a"><p>À vous, intégralement, dès le règlement. Vous recevez les fichiers sources modifiables, pas seulement des exports.</p></div>
-      </div>
-      <div class="faq-item reveal-faq">
-        <button class="faq-q" aria-expanded="false">Comment se passe le paiement ?<span class="pm"></span></button>
-        <div class="faq-a"><p>Devis gratuit, acompte de 30 % au lancement pour les projets importants, solde à la livraison. Virement ou paiement en ligne, facture fournie.</p></div>
       </div>
     </div>
   </div>
@@ -593,13 +748,13 @@
 <section class="section" id="contact" style="padding-top:40px">
   <div class="wrap contact">
     <div>
-      <span class="eyebrow">07 — Contact</span>
+      <span class="eyebrow">08 — Contact</span>
       <h2 class="contact-title" data-split>Un projet ? <span class="accent">Parlons cotes.</span></h2>
       <div class="contact-info">
         <div class="ci reveal"><i><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg></i><a href="mailto:contact@votre-domaine.fr" id="contactMail">contact@votre-domaine.fr</a></div>
-        <div class="ci reveal"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Réponse sous 24 h ouvrées</div>
-        <div class="ci reveal"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Devis gratuit · NDA sur demande</div>
-        <div class="ci reveal"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg></i>France · missions à distance partout</div>
+        <div class="ci reveal"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Devis rapide, en général sous 24 h</div>
+        <div class="ci reveal"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Devis gratuit · confidentialité (NDA) sur demande</div>
+        <div class="ci reveal"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg></i>100 % à distance · clients à l'international</div>
       </div>
     </div>
 
@@ -615,7 +770,8 @@
         <label class="chip"><input type="checkbox" value="Mise en plan"><span>Mise en plan</span></label>
         <label class="chip"><input type="checkbox" value="DXF"><span>DXF</span></label>
         <label class="chip"><input type="checkbox" value="Rendus"><span>Rendus</span></label>
-        <label class="chip"><input type="checkbox" value="Calcul mécanique"><span>Calcul</span></label>
+        <label class="chip"><input type="checkbox" value="Calcul / simulation"><span>Calcul / simulation</span></label>
+        <label class="chip"><input type="checkbox" value="Programmation FAO"><span>FAO</span></label>
         <label class="chip"><input type="checkbox" value="Autre"><span>Autre</span></label>
       </div>
       <div class="inp"><textarea id="fMsg" name="message" placeholder=" " required></textarea><label for="fMsg">Décrivez votre pièce / projet *</label></div>
@@ -645,18 +801,39 @@
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <a class="logo" href="#top"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#ff6b1a" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="#ff6b1a"/><path d="M16 1v8M16 23v8M1 16h8M23 16h8" stroke="#3ec5ff" stroke-width="1.5"/></svg><span>MÉCA<span class="dotsep">·</span>3D</span></a>
-        <p style="color:var(--muted);font-size:14.5px;margin-top:14px;max-width:320px">Conception mécanique, modélisation 3D et calcul pour artisans, startups, industriels et inventeurs.</p>
+        <a class="logo" href="#top" aria-label="REKA3D"><svg class="logo-svg" viewBox="0 0 284 54" role="img" aria-label="REKA3D">
+  <g class="r3-icon">
+    <path d="M26 2L46.78 14L26 26L5.22 14Z" fill="#ff6b1a"/>
+    <path d="M5.22 14L26 26L26 50L5.22 38Z" fill="#b8470c"/>
+    <path d="M26 26L46.78 14L46.78 38L26 50Z" fill="#c4ccd6"/>
+    <circle cx=".52" cy=".5" r=".24" fill="#07090d" transform="matrix(20.78 -12 0 24 26 26)"/>
+    <path d="M26 2L46.78 14L46.78 38L26 50L5.22 38L5.22 14Z M26 26L46.78 14 M26 26L5.22 14 M26 26V50" fill="none" stroke="#07090d" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <g fill="none" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt" transform="translate(68 6)">
+    <g stroke="#e9eef5">
+      <path d="M3 40V0H16A10 10 0 0 1 16 20H3M14 20L26 40"/>
+      <path d="M62 0H41V40H62M41 20H57"/>
+      <path d="M74 0V40M96 0L74 24M82 15L97 40"/>
+      <path d="M106 40L116 0H122L132 40M110 27H128"/>
+    </g>
+    <g stroke="#ff6b1a" transform="translate(-2 0)">
+      <path d="M147 0H169L157 17H158A11.5 11.5 0 0 1 158 40H145"/>
+      <path d="M183 0H190A20 20 0 0 1 190 40H183Z"/>
+    </g>
+  </g>
+  
+</svg></a>
+        <p style="color:var(--muted);font-size:14.5px;margin-top:14px;max-width:320px">Conception 3D, mise en plan, calcul et FAO à distance pour les ateliers d'usinage, artisans et industriels.</p>
       </div>
       <div class="footer-cols">
-        <div><h4>Services</h4><a href="#services">Modélisation 3D</a><a href="#services">Mise en plan</a><a href="#services">Fichiers DXF</a><a href="#services">Rendus</a><a href="#services">Calcul</a></div>
-        <div><h4>Infos</h4><a href="#processus">Processus</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+        <div><h4>Services</h4><a href="#services">Modélisation 3D</a><a href="#services">Mise en plan</a><a href="#services">Fichiers DXF</a><a href="#services">Rendus</a><a href="#services">Calcul &amp; simulation</a><a href="#services">Programmation FAO</a></div>
+        <div><h4>Infos</h4><a href="#apropos">À propos</a><a href="#processus">Processus</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
         <div><h4>Légal</h4><a href="#">Mentions légales</a><a href="#">CGV</a><a href="#">Confidentialité</a></div>
       </div>
     </div>
-    <div class="footer-big" id="footerBig">MÉCA<span>·</span>3D</div>
+    <div class="footer-big" id="footerBig">REKA<span>3D</span></div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> MÉCA·3D — Tous droits réservés</span>
+      <span>© <span id="year">2026</span> REKA3D — Tous droits réservés</span>
       <span class="mono">SolidWorks et Fusion 360 sont des marques de leurs propriétaires respectifs.</span>
       <a href="#top" class="to-top mono">HAUT DE PAGE ↑</a>
     </div>

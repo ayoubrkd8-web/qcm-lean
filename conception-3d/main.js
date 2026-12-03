@@ -1,21 +1,19 @@
 /* =========================================================
-   MÉCA·3D — interactions & motion design
+   REKA3D — interactions & motion design
    ========================================================= */
 (function () {
   'use strict';
 
   /* ---------- CONFIGURATION (à personnaliser) ---------- */
   var CONTACT_EMAIL = 'contact@votre-domaine.fr';
+  // Prix de départ HT (€) — à ajuster. Les prix "par pièce" sont multipliés par la complexité.
   var PRICING = {
-    partBase: 45,                         // € HT pour une pièce simple (modèle 3D seul)
+    part: 15,                                   // modélisation 3D d'une pièce simple
+    perPart: { plan: 10, dxf: 8, render: 15, fao: 25, tools: 10 },
+    flat: { calc: 25, sim: 35 },                // une fois par projet (x complexité)
     complexity: { 1: 'simple', 1.8: 'moyenne', 3: 'complexe' },
-    options: {                            // suppléments
-      plan:   { pct: 0.40, flat: 0,   days: 0.5 },
-      dxf:    { pct: 0.15, flat: 0,   days: 0.3 },
-      render: { pct: 0.10, flat: 60,  days: 1 },
-      calc:   { pct: 0.00, flat: 180, days: 2 }
-    },
-    rush: 1.3
+    priority: 1.25,                             // option prioritaire
+    quoteAbove: 400                             // au-delà : mention "sur devis"
   };
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -124,10 +122,12 @@
     var texts = $$('text', svg);
     items.forEach(function (it) { if (it.fade) it.el.style.opacity = 0; });
     texts.forEach(function (t) { t.style.opacity = 0; });
+    var lines = items.filter(function (i) { return !i.fade; }).map(function (i) { return i.el; });
+    var fades = items.filter(function (i) { return i.fade; }).map(function (i) { return i.el; });
     return function play() {
-      G.to(items.filter(function (i) { return !i.fade; }).map(function (i) { return i.el; }), { strokeDashoffset: 0, duration: 1.6, stagger: 0.04, ease: 'power2.inOut' });
-      G.to(items.filter(function (i) { return i.fade; }).map(function (i) { return i.el; }), { opacity: 1, duration: 1, delay: 0.6 });
-      G.to(texts, { opacity: 1, duration: 0.6, stagger: 0.05, delay: 1.1 });
+      if (lines.length) G.to(lines, { strokeDashoffset: 0, duration: 1.6, stagger: 0.04, ease: 'power2.inOut' });
+      if (fades.length) G.to(fades, { opacity: 1, duration: 1, delay: 0.6 });
+      if (texts.length) G.to(texts, { opacity: 1, duration: 0.6, stagger: 0.05, delay: 1.1 });
     };
   }
   if (motion) {
@@ -239,7 +239,7 @@
   /* =========================================================
      Section pipeline : changement de mode 3D au scroll
      ========================================================= */
-  var STEP_NAMES = ['ESQUISSE COTÉE', 'MODÈLE PARAMÉTRIQUE', 'RENDU PHOTORÉALISTE', 'SIMULATION FEA'];
+  var STEP_NAMES = ['ESQUISSE COTÉE', 'MODÈLE PARAMÉTRIQUE', 'RENDU PHOTORÉALISTE', 'SIMULATION'];
   var steps = $$('.pipe-step'), ind = $$('#pipeInd i');
   function activateStep(i) {
     steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
@@ -369,23 +369,21 @@
     var n = +estParts.value;
     $('#estPartsVal').textContent = n;
     estParts.style.setProperty('--p', ((n - 1) / (estParts.max - 1) * 100) + '%');
-    var base = PRICING.partBase * cx * Math.pow(n, 0.85);
-    var total = base, days = 0.6 + n * cx * 0.35, rush = false;
+    var unit = PRICING.part, flat = 0, prio = false;
     $$('input', estOpts).forEach(function (c) {
       if (!c.checked) return;
-      if (c.value === 'rush') { rush = true; return; }
-      var o = PRICING.options[c.value];
-      total += base * o.pct + o.flat * (c.value === 'render' ? Math.min(n, 4) : 1) * (c.value === 'calc' ? cx : 1);
-      days += o.days;
+      if (c.value === 'prio') prio = true;
+      else if (PRICING.perPart[c.value]) unit += PRICING.perPart[c.value];
+      else if (PRICING.flat[c.value]) flat += PRICING.flat[c.value];
     });
-    if (rush) { total *= PRICING.rush; days = Math.min(days, 2); }
-    var lo = Math.round(total * 0.9 / 5) * 5, hi = Math.round(total * 1.25 / 5) * 5;
-    var d = Math.max(1, Math.ceil(days));
-    $('#estDays').textContent = '≈ ' + d + (d > 1 ? ' jours ouvrés' : ' jour ouvré') + (rush ? ' · prioritaire' : '');
+    var total = unit * cx * Math.pow(n, 0.85) + flat * cx;   // dégressif avec le nombre de pièces
+    if (prio) total *= PRICING.priority;
+    var lo = Math.max(5, Math.round(total * 0.9 / 5) * 5), hi = Math.max(lo + 5, Math.round(total * 1.2 / 5) * 5);
+    $('#estDays').textContent = hi > PRICING.quoteAbove ? 'Projet important : tarif dégressif sur devis' : 'Délai précisé dans votre devis';
     if (motion) {
       G.to(shown, { lo: lo, hi: hi, duration: 0.6, ease: 'power3.out', overwrite: true, onUpdate: function () { $('#estLow').textContent = fmt(shown.lo); $('#estHigh').textContent = fmt(shown.hi); } });
     } else { $('#estLow').textContent = fmt(lo); $('#estHigh').textContent = fmt(hi); }
-    return { n: n, lo: lo, hi: hi, d: d };
+    return { n: n, lo: lo, hi: hi };
   }
   estParts.addEventListener('input', estimate);
   estOpts.addEventListener('change', estimate);
@@ -406,8 +404,10 @@
     (services || []).forEach(function (s) { var c = $('#fServices input[value="' + s + '"]'); if (c) c.checked = true; });
   }
   $('#estCta').addEventListener('click', function () {
-    var r = estimate(), map = { plan: 'Mise en plan', dxf: 'DXF', render: 'Rendus', calc: 'Calcul mécanique' }, opts = [], sv = ['Modélisation 3D'];
-    $$('input:checked', estOpts).forEach(function (c) { if (map[c.value]) { opts.push(map[c.value]); sv.push(map[c.value]); } else opts.push('urgent'); });
+    var r = estimate(), opts = [], sv = ['Modélisation 3D'];
+    var map = { plan: 'Mise en plan', dxf: 'DXF', render: 'Rendus', fao: 'Programmation FAO', calc: 'Calcul / simulation', sim: 'Calcul / simulation' };
+    var label = { plan: 'mise en plan', dxf: 'DXF', render: 'rendu', fao: 'programme FAO', tools: 'choix des outils', calc: 'note de calcul', sim: 'simulation', prio: 'prioritaire' };
+    $$('input:checked', estOpts).forEach(function (c) { opts.push(label[c.value]); if (map[c.value] && sv.indexOf(map[c.value]) < 0) sv.push(map[c.value]); });
     prefill('Estimation : ' + r.n + ' pièce(s), complexité ' + PRICING.complexity[cx] + (opts.length ? ', ' + opts.join(', ') : '') + ' → ' + r.lo + '–' + r.hi + ' € HT.', sv);
   });
   $$('[data-offer]').forEach(function (b) {

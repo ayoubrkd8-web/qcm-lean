@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 72" role="img" aria-label="REKA3D">
+  <g class="r3-icon">
+    <path d="M26 2L46.78 14L26 26L5.22 14Z" fill="#ff6b1a"/>
+    <path d="M5.22 14L26 26L26 50L5.22 38Z" fill="#b8470c"/>
+    <path d="M26 26L46.78 14L46.78 38L26 50Z" fill="#c4ccd6"/>
+    <circle cx=".52" cy=".5" r=".24" fill="#07090d" transform="matrix(20.78 -12 0 24 26 26)"/>
+    <path d="M26 2L46.78 14L46.78 38L26 50L5.22 38L5.22 14Z M26 26L46.78 14 M26 26L5.22 14 M26 26V50" fill="none" stroke="#07090d" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <g fill="none" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt" transform="translate(68 6)">
+    <g stroke="#e9eef5">
+      <path d="M3 40V0H16A10 10 0 0 1 16 20H3M14 20L26 40"/>
+      <path d="M62 0H41V40H62M41 20H57"/>
+      <path d="M74 0V40M96 0L74 24M82 15L97 40"/>
+      <path d="M106 40L116 0H122L132 40M110 27H128"/>
+    </g>
+    <g stroke="#ff6b1a" transform="translate(-2 0)">
+      <path d="M147 0H169L157 17H158A11.5 11.5 0 0 1 158 40H145"/>
+      <path d="M183 0H190A20 20 0 0 1 190 40H183Z"/>
+    </g>
+  </g>
+  <g transform="translate(68 63)" stroke="#3ec5ff" stroke-width="1.2" fill="none">
+    <path d="M0 0H213M0 -5V5M213 -5V5M-3 3L3 -3M210 3L216 -3"/>
+  </g>
+</svg>
